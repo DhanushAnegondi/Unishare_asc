@@ -1,0 +1,8 @@
+    ^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'catalog'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.058s
+
+FAILED (errors=2)

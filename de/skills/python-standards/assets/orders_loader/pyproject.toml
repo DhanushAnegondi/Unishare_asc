@@ -1,0 +1,36 @@
+[project]
+name = "orders-loader"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.14,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8.2", "mypy>=1.10", "ruff>=0.4.4"]
+postgres = ["psycopg[binary]>=3.3"]
+mysql = ["pymysql[rsa]>=1.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "S", "BLE", "DTZ", "PTH"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["psycopg", "pymysql"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

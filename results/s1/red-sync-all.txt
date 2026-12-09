@@ -1,0 +1,6 @@
+python.exe -m unittest: error: the following arguments are required: project
+ERROR: test_detach_unregisters_project (tests.test_attach.AttachTest.test_detach_unregisters_project)
+ERROR: test_sync_all_links_a_skill_added_to_the_layer_later (tests.test_attach.AttachTest.test_sync_all_links_a_skill_added_to_the_layer_later)
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+Ran 11 tests in 1.070s
+FAILED (errors=2)

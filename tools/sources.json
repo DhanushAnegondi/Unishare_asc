@@ -1,0 +1,1232 @@
+[
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "agent-contract",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/agent-contract"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "blast-radius",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/blast-radius"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "code-principles",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/code-principles"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "debugging",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/debugging"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "delivery-loop",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/delivery-loop"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "design-patterns",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/design-patterns"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "hld-principles",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/hld-principles"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "lld-principles",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/lld-principles"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "project-cleanup",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/project-cleanup"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "project-notebook",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/project-notebook"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "project-standards",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/project-standards"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "results-capture",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/results-capture"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "run-trace",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/run-trace"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "session-logging",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/session-logging"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "sprint-flow",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/sprint-flow"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "stack-selection",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/skills/stack-selection"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "verification-gate",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/skills/verification-gate"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "software-testing",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/skills/software-testing"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "security-and-hardening",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/skills/security-and-hardening"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "performance-optimization",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/skills/performance-optimization"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "agent-council",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/ai/skills/agent-council"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "skill-authoring",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/ai/skills/skill-authoring"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "apiv-method",
+  "source": "D:/Projects/AI_projects/tinyGPT/.claude/skills/apiv-method"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "agent-observability",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/agent-observability"
+ },
+ {
+  "pack": "core",
+  "kind": "skills",
+  "name": "official-docs-only",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/official-docs-only"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "results-capturer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/agents/results-capturer.md"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "scribe.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/agents/scribe.md"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "software-engineer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/agents/software-engineer.md"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "code-reviewer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/agents/code-reviewer.md"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "test-engineer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/agents/test-engineer.md"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "trace-debugger.md",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/agents/trace-debugger.md"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "docs-researcher.md",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/agents/docs-researcher.md"
+ },
+ {
+  "pack": "core",
+  "kind": "agents",
+  "name": "fact-checker.md",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/agents/fact-checker.md"
+ },
+ {
+  "pack": "core",
+  "kind": "hooks",
+  "name": "state_guard.py",
+  "source": "C:/Users/Dhanush/.claude/hooks/state_guard.py"
+ },
+ {
+  "pack": "core",
+  "kind": "hooks",
+  "name": "test_state_guard.py",
+  "source": "C:/Users/Dhanush/.claude/hooks/test_state_guard.py"
+ },
+ {
+  "pack": "core",
+  "kind": "hooks",
+  "name": "log_hook.py",
+  "source": "D:/Projects/DE_LT/pipeline_patterns/.claude/hooks/log_hook.py"
+ },
+ {
+  "pack": "core",
+  "kind": "hooks",
+  "name": "agent-brain",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/hooks"
+ },
+ {
+  "pack": "core",
+  "kind": "commands",
+  "name": "handoff.md",
+  "source": "C:/Users/Dhanush/.claude/commands/handoff.md"
+ },
+ {
+  "pack": "core",
+  "kind": "commands",
+  "name": "save-session.md",
+  "source": "C:/Users/Dhanush/.claude/commands/save-session.md"
+ },
+ {
+  "pack": "core",
+  "kind": "docs",
+  "name": "agent-brain-rules.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/core/rules.md"
+ },
+ {
+  "pack": "core",
+  "kind": "docs",
+  "name": "pstack-models.md",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/rules/pstack-models.md"
+ },
+ {
+  "pack": "core",
+  "kind": "docs",
+  "name": "project-standards.md",
+  "source": "D:/Projects/DE_LT/pipeline_patterns/docs/agents/project-standards.md"
+ },
+ {
+  "pack": "core",
+  "kind": "docs",
+  "name": "global-CLAUDE.md",
+  "source": "C:/Users/Dhanush/.claude/CLAUDE.md"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "data-governance",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/data-governance"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "data-modeling",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/data-modeling"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "data-quality",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/data-quality"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "db-development",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/db-development"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "de-design-principles",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/de-design-principles"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "orchestration",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/orchestration"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "pipeline-change",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/pipeline-change"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "pipeline-design-patterns",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/pipeline-design-patterns"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "pipeline-operations",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/pipeline-operations"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "python-standards",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/python-standards"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "spark-engineering",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/spark-engineering"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "sql-standards",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/sql-standards"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "streaming",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/skills/streaming"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "cicd-data",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/devops/skills/cicd-data"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "pipeline-testing",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/skills/pipeline-testing"
+ },
+ {
+  "pack": "de",
+  "kind": "skills",
+  "name": "legit-data",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/legit-data"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "data-architect.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/agents/data-architect.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "data-engineer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/agents/data-engineer.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "db-developer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/agents/db-developer.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "etl-developer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/agents/etl-developer.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "pipeline-maintainer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/agents/pipeline-maintainer.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "python-agent.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/agents/python-agent.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "sql-agent.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/data-engineering/agents/sql-agent.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "cicd-engineer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/devops/agents/cicd-engineer.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "data-quality-checker.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/agents/data-quality-checker.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "data-reviewer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/agents/data-reviewer.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "pipeline-tester.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/qa/agents/pipeline-tester.md"
+ },
+ {
+  "pack": "de",
+  "kind": "agents",
+  "name": "data-smith.md",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/agents/data-smith.md"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "llm-engineering",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/ai/skills/llm-engineering"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "llm-evals",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/ai/skills/llm-evals"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "rag-engineering",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/ai/skills/rag-engineering"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "ml-testing",
+  "source": "D:/Projects/AI_projects/tinyGPT/.claude/skills/ml-testing"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "ml-python-standards",
+  "source": "D:/Projects/AI_projects/tinyGPT/.claude/skills/python-standards"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "ml-verification-gate",
+  "source": "D:/Projects/AI_projects/tinyGPT/.claude/skills/verification-gate"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "laptop-fit",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/skills/laptop-fit"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "paper-deconstruct",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/skills/paper-deconstruct"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "paper-diagrams",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/skills/paper-diagrams"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "paper-results-page",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/skills/paper-results-page"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "reproduction-report",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/skills/reproduction-report"
+ },
+ {
+  "pack": "ai",
+  "kind": "skills",
+  "name": "topic-lab",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/skills/topic-lab"
+ },
+ {
+  "pack": "ai",
+  "kind": "agents",
+  "name": "ai-engineer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/ai/agents/ai-engineer.md"
+ },
+ {
+  "pack": "ai",
+  "kind": "agents",
+  "name": "ml-builder.md",
+  "source": "D:/Projects/AI_projects/tinyGPT/.claude/agents/builder.md"
+ },
+ {
+  "pack": "ai",
+  "kind": "agents",
+  "name": "ml-reviewer.md",
+  "source": "D:/Projects/AI_projects/tinyGPT/.claude/agents/reviewer.md"
+ },
+ {
+  "pack": "ai",
+  "kind": "agents",
+  "name": "ml-scribe.md",
+  "source": "D:/Projects/AI_projects/tinyGPT/.claude/agents/scribe.md"
+ },
+ {
+  "pack": "ai",
+  "kind": "agents",
+  "name": "run-monitor.md",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/agents/run-monitor.md"
+ },
+ {
+  "pack": "ai",
+  "kind": "agents",
+  "name": "fidelity-monitor.md",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/agents/fidelity-monitor.md"
+ },
+ {
+  "pack": "ai",
+  "kind": "agents",
+  "name": "paper-analyst.md",
+  "source": "D:/Projects/AI_projects/research_papers/.claude/agents/paper-analyst.md"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "animate",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/animate"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "animation-performance",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/animation-performance"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "animation-vocabulary",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/animation-vocabulary"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "archify",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/archify"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "archify-pr",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/archify-pr"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "block-diagram",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/block-diagram"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "break-ui",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/break-ui"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "choreograph",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/choreograph"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "emil-design-eng",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/emil-design-eng"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "engineering-components",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/engineering-components"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "find-animation-opportunities",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/find-animation-opportunities"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "first-five-minutes-audit",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/first-five-minutes-audit"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "gestures",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/gestures"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "hairline-adopt",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/hairline-adopt"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "hairline-create",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/hairline-create"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "improve-animations",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/improve-animations"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "learn-taste",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/learn-taste"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "motion-design",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/motion-design"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "pick-ui-library",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/pick-ui-library"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "prototype",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/prototype"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "remove-animations",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/remove-animations"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "review-animations",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/review-animations"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "stack-diagram",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/stack-diagram"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "taste-keeper",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/taste-keeper"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "topic-icons",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/topic-icons"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "unslop-design",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/unslop-design"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "verify-ui",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/verify-ui"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "whiteboard",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/skills/whiteboard"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "accessibility-engineering",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/frontend/skills/accessibility-engineering"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "design-taste-frontend",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/frontend/skills/design-taste-frontend"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "frontend-ui-engineering",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/frontend/skills/frontend-ui-engineering"
+ },
+ {
+  "pack": "design",
+  "kind": "skills",
+  "name": "diagram-design",
+  "source": "D:/Projects/AI_projects/vision_transformer/.claude/skills/diagram-design"
+ },
+ {
+  "pack": "design",
+  "kind": "agents",
+  "name": "design-reviewer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/agents/design-reviewer.md"
+ },
+ {
+  "pack": "design",
+  "kind": "agents",
+  "name": "diagram-maker.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/agents/diagram-maker.md"
+ },
+ {
+  "pack": "design",
+  "kind": "agents",
+  "name": "motion-designer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/engineering-components/agents/motion-designer.md"
+ },
+ {
+  "pack": "design",
+  "kind": "agents",
+  "name": "ui-engineer.md",
+  "source": "D:/Projects/DE_LT/agent-brain-github/plugins/frontend/agents/ui-engineer.md"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl-crawl",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl-crawl"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl-download",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl-download"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl-interact",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl-interact"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl-map",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl-map"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl-parse",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl-parse"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl-scrape",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl-scrape"
+ },
+ {
+  "pack": "vendor/firecrawl",
+  "kind": "skills",
+  "name": "firecrawl-search",
+  "source": "D:/Projects/DE_LT/System Design ( DE )/.claude/skills/firecrawl-search"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "architect",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/architect"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "arena",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/arena"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "automate-me",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/automate-me"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "benchmark-checklist",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/benchmark-checklist"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "bro",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/bro"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "correct",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/correct"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "create-formal-verification-skill",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/create-formal-verification-skill"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "create-verification-skill",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/create-verification-skill"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "figure-it-out",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/figure-it-out"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "how",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/how"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "in-your-own-words",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/in-your-own-words"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "interrogate",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/interrogate"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "ketchup",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/ketchup"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "ketchup-video",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/ketchup-video"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "maintain-formal-verification-skill",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/maintain-formal-verification-skill"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "maintain-verification-skill",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/maintain-verification-skill"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "make-bot-ui",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/make-bot-ui"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "no-comments",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/no-comments"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "no-prose",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/no-prose"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "poteto-help",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/poteto-help"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "poteto-mode",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/poteto-mode"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-attack-the-premise",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-attack-the-premise"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-boundary-discipline",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-boundary-discipline"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-build-the-lever",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-build-the-lever"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-encode-lessons-in-structure",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-encode-lessons-in-structure"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-exhaust-the-design-space",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-exhaust-the-design-space"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-experience-first",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-experience-first"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-explain-the-number",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-explain-the-number"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-fix-root-causes",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-fix-root-causes"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-foundational-thinking",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-foundational-thinking"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-guard-the-context-window",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-guard-the-context-window"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-laziness-protocol",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-laziness-protocol"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-make-operations-idempotent",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-make-operations-idempotent"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-migrate-callers-then-delete-legacy-apis",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-migrate-callers-then-delete-legacy-apis"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-minimize-reader-load",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-minimize-reader-load"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-model-the-domain",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-model-the-domain"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-never-block-on-the-human",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-never-block-on-the-human"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-outcome-oriented-execution",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-outcome-oriented-execution"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-prove-it-works",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-prove-it-works"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-redesign-from-first-principles",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-redesign-from-first-principles"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-separate-before-serializing-shared-state",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-separate-before-serializing-shared-state"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-sequence-verifiable-units",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-sequence-verifiable-units"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-subtract-before-you-add",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-subtract-before-you-add"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-test-behavior-not-implementation",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-test-behavior-not-implementation"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "principle-type-system-discipline",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/principle-type-system-discipline"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "recall",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/recall"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "reflect",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/reflect"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "reframe",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/reframe"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "setup-pstack",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/setup-pstack"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "sharpen",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/sharpen"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "show-me-your-work",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/show-me-your-work"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "statechart",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/statechart"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "swarm",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/swarm"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "tdd",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/tdd"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "teach",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/teach"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "technical-writing",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/technical-writing"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "typescript-best-practices",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/typescript-best-practices"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "unslop",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/unslop"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "skills",
+  "name": "why",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/skills/why"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "agents",
+  "name": "comment-sicko.md",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/agents/comment-sicko.md"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "agents",
+  "name": "poteto-agent.md",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/agents/poteto-agent.md"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "docs",
+  "name": "README.md",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/README.md"
+ },
+ {
+  "pack": "vendor/pstack",
+  "kind": "docs",
+  "name": "LICENSE",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/LICENSE"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "skills",
+  "name": "ponytail",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/skills/ponytail"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "skills",
+  "name": "ponytail-audit",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/skills/ponytail-audit"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "skills",
+  "name": "ponytail-debt",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/skills/ponytail-debt"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "skills",
+  "name": "ponytail-gain",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/skills/ponytail-gain"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "skills",
+  "name": "ponytail-help",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/skills/ponytail-help"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "skills",
+  "name": "ponytail-review",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/skills/ponytail-review"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "docs",
+  "name": "README.md",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/README.md"
+ },
+ {
+  "pack": "vendor/ponytail",
+  "kind": "docs",
+  "name": "LICENSE",
+  "source": "C:/Users/Dhanush/.claude/plugins/cache/ponytail/ponytail/5.3.3/LICENSE"
+ }
+]

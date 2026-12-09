@@ -1,0 +1,18 @@
+# Failure modes: verify UI
+
+Row 3 was reproduced locally (see the [worked example](worked-example.md)); the Playwright MCP behaviour is from
+the `@playwright/mcp` README.
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Default theme is not the default | The "light" run shows dark, or a reader-progress state | Playwright MCP keeps a persistent browser profile unless started with `--isolated`; a previous run's `localStorage` survives | Start the MCP with `--isolated`, or clear storage before the first flow | `browser_evaluate` of `() => localStorage.length` returns 0 before the first flow |
+| Missing route passes | A flow on a route that does not exist reports PASS | SPA fallback (`vite preview`, many static hosts) answers 200 with `index.html` for any path | Prove the route by what it renders, not by status | Snapshot shows the route's own `h1` text; status alone is not evidence |
+| Wrong process killed | The browser or another tool dies at cleanup; the server may survive | `lsof -ti :<port>` also lists processes with a client connection to the port | Kill only the listener | `lsof -ti tcp:<port> -sTCP:LISTEN` prints one pid before the kill and nothing after |
+| Server on IPv6 only | `curl http://localhost` says 200, the browser at `127.0.0.1` gets connection refused (or the reverse) | Dev servers bind `localhost`, which can resolve to `::1` first (Node 17+ keeps the OS order) | Use the same host string in curl, the MCP and the log | `lsof -nP -iTCP:<port> -sTCP:LISTEN` shows `[::1]` or `127.0.0.1` in its NAME column |
+| Shot taken mid-transition | Evidence shows a half-lit node or a card between states | Screenshot right after a click while a 260 ms state change runs | Capture after motion ends, unless the shot is a mid-move frame on purpose | `browser_evaluate` of `() => document.getAnimations().length` is 0 before the capture |
+| Stale element ref | Click lands on nothing or on the wrong control after a re-render | `ref` taken from a snapshot older than the last navigation or state change | Snapshot again before each click | The click's own result shows the expected state change; otherwise re-snapshot and retry once, then FAIL |
+| Overflow checked too early | No sideways scroll reported; it appears once a web font or image loads | Check ran before `document.fonts.ready` and image decode | Wait for fonts and images, then measure | `browser_evaluate` of an async function that awaits `document.fonts.ready` and every `img.decode()` before comparing `scrollWidth` with `clientWidth` |
+| Click before hydration | Server-rendered page shows the button; pressing it does nothing | The click arrived before the client bundle attached handlers | Wait for a hydration signal the app exposes, or for text that only client code renders | `browser_wait_for` on that text before the first click; a click with no state change is retried once |
+| Reduced motion never driven | The flow passes with full motion; reduced-motion readers see travel | Only the default media was tested | One flow under emulated reduced motion | `browser_emulate_media` with `reducedMotion: "reduce"`, then `document.getAnimations()` after a state change holds no transform animation |
+| Build freshness checked on the wrong folder | Doctor passes with a stale build | `git log -- src` used where sources also live in `app/`, `content/` or `public/` | Take the source folders from the build config | The doctor command lists every folder the bundler reads |
+| MCP snapshots committed | `.playwright-mcp/` appears in a diff | Cleanup skipped after a failed run | Delete it in cleanup, also after a FAIL | `git status --porcelain .playwright-mcp` prints nothing |

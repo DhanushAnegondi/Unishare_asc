@@ -1,0 +1,8 @@
+{
+  "sensor_timeout_min": 240,
+  "tasks": [{"retries": 2, "timeout_min": 30, "backoff_min": 2, "backoff_cap_min": 20, "backoff_spread": 2}],
+  "run_timeout_min": 360,
+  "start": "00:00",
+  "deadline": "07:00",
+  "publish_min": 15
+}

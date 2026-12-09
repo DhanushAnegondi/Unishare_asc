@@ -1,0 +1,117 @@
+{
+ "title": "Order ingest worker, LLD",
+ "width": 600,
+ "height": 520,
+ "nodes": [
+  {
+   "id": "in",
+   "label": "Input partition\nraw order events",
+   "x": 150,
+   "y": 20,
+   "w": 200,
+   "h": 44,
+   "kind": "soft"
+  },
+  {
+   "id": "read",
+   "label": "Reader\nbatch of 500",
+   "x": 150,
+   "y": 110,
+   "w": 200,
+   "h": 44
+  },
+  {
+   "id": "val",
+   "label": "Validator\nschema v3",
+   "x": 150,
+   "y": 178,
+   "w": 200,
+   "h": 44
+  },
+  {
+   "id": "dedup",
+   "label": "Dedup\nkey: order_id, 10 min window",
+   "x": 150,
+   "y": 246,
+   "w": 200,
+   "h": 44,
+   "kind": "accent"
+  },
+  {
+   "id": "write",
+   "label": "Writer\nidempotent upsert",
+   "x": 150,
+   "y": 314,
+   "w": 200,
+   "h": 44
+  },
+  {
+   "id": "out",
+   "label": "orders table",
+   "x": 150,
+   "y": 430,
+   "w": 200,
+   "h": 36,
+   "kind": "soft"
+  },
+  {
+   "id": "dlq",
+   "label": "Dead-letter writer\nplanned",
+   "x": 400,
+   "y": 430,
+   "w": 170,
+   "h": 44,
+   "kind": "soft"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "in",
+   "to": "read"
+  },
+  {
+   "from": "read",
+   "to": "val"
+  },
+  {
+   "from": "val",
+   "to": "dedup"
+  },
+  {
+   "from": "dedup",
+   "to": "write"
+  },
+  {
+   "from": "write",
+   "to": "out",
+   "label": "upsert"
+  },
+  {
+   "from": "val",
+   "to": "dlq",
+   "label": "rejects",
+   "dashed": true
+  }
+ ],
+ "groups": [
+  {
+   "id": "store",
+   "label": "Storage",
+   "nodes": [
+    "out",
+    "dlq"
+   ]
+  }
+ ],
+ "repeats": [
+  {
+   "label": "8x",
+   "nodes": [
+    "read",
+    "val",
+    "dedup",
+    "write"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper results</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2430;--muted:#5d6b7c;--line:#d9dee6;--accent:#2457c5;
+--ok:#1b7f4b;--warn:#a25b00;--bad:#b3261e;--soft:#eef2f8;--mono:Consolas,"Cascadia Mono",monospace;
+--s1:#2457c5;--s2:#c2410c;--s3:#1b7f4b;--s4:#7c3aed;--s5:#0e7490;--s6:#a21caf}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1a2029;--ink:#e6eaf0;--muted:#9aa7b7;--line:#2c3542;
+--accent:#7aa5ff;--ok:#5fd08f;--warn:#f0b35a;--bad:#ff8a80;--soft:#222a35;
+--s1:#7aa5ff;--s2:#fb923c;--s3:#5fd08f;--s4:#b79bff;--s5:#5cc8dc;--s6:#e68bf0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+header{padding:20px 24px 0;max-width:1180px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 6px}
+.sub{color:var(--muted);font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:0 24px 48px}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:16px 0}
+nav button,.chip,.themebtn{font:inherit;border:1px solid transparent;background:none;color:var(--muted);
+padding:8px 12px;cursor:pointer;border-radius:6px 6px 0 0}
+nav button[aria-selected="true"]{color:var(--accent);border-color:var(--line);border-bottom-color:var(--bg);
+background:var(--bg);font-weight:600;margin-bottom:-1px}
+.themebtn{float:right;border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{background:var(--soft);border-radius:8px;padding:12px}
+.tile .v{font-size:22px;font-weight:650}.tile .l{font-size:12px;color:var(--muted)}
+.tile .hint{font-size:12px;color:var(--warn);margin-top:4px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+td.num{font-family:var(--mono);font-size:12.5px;min-width:9ch;overflow-wrap:anywhere}
+td:not(.num){overflow-wrap:anywhere}
+p.idea{white-space:pre-line}
+pre{background:var(--soft);padding:12px;border-radius:6px;overflow:auto;font:12.5px/1.45 var(--mono);
+max-height:340px;white-space:pre-wrap;margin:0}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);
+color:var(--muted);white-space:nowrap}
+.badge.measured,.badge.green,.badge.reviewed,.badge.done,.badge.fixed,.badge.reproduced{color:var(--ok);border-color:var(--ok)}
+.badge.scaled,.badge.quantized,.badge.colab,.badge.red,.badge.reproducedatscale,.badge.partiallyreproduced{color:var(--warn);border-color:var(--warn)}
+.badge.arithmetic{color:var(--ink);border-color:var(--muted)}
+.badge.HIGH,.badge.open,.badge.failed,.badge.notreproduced{color:var(--bad);border-color:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{border:1px solid var(--line);border-radius:14px;padding:3px 11px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.cols{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0 0 16px}figure img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted)}
+svg text{fill:var(--muted);font-size:11px}
+.axis{stroke:var(--line)}.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);
+font:12px var(--mono);padding:4px 8px;border-radius:4px;display:none;z-index:9;white-space:pre}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.empty{color:var(--muted);font-style:italic}
+ul{margin:4px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<header>
+  <button class="themebtn" id="theme" type="button">Dark</button>
+  <h1 id="title"></h1>
+  <div class="sub" id="meta"></div>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<main id="main"></main>
+<div class="tip" id="tip"></div>
+<script>
+const DATA = /*PAGE_DATA*/null;
+const TABS = ["Overview","Steps","Architecture","Topics","Paper vs ours","Tests","Limits"];
+const $ = (id) => document.getElementById(id);
+const tip = $("tip");
+let tab = "Overview", topicIdx = 0, stepFilter = "all";
+
+// el("td", {class:"num"}, "text" | node | [nodes]) - text always goes through textContent
+function el(tag, attrs, kids){
+  const n = document.createElement(tag);
+  for (const k in (attrs||{})) { if (k === "on") for (const e in attrs.on) n.addEventListener(e, attrs.on[e]); else n.setAttribute(k, attrs[k]); }
+  for (const kid of [].concat(kids == null ? [] : kids)) n.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return n;
+}
+const svgEl = (tag, attrs) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+const show = (v) => (v === null || v === undefined || v === "") ? "not run" : String(v);
+const badge = (v) => el("span", {class:"badge " + String(v||"").replace(/[^A-Za-z]/g,"")}, show(v));
+const panel = (title, kids) => el("section", {class:"panel"}, [title ? el("h2", {}, title) : "", ...[].concat(kids)]);
+const empty = (msg) => el("p", {class:"empty"}, msg);
+const list = (items) => (items && items.length) ? el("ul", {}, items.map(i => el("li", {}, i))) : empty("None recorded.");
+function table(head, rows){
+  if (!rows || !rows.length) return empty("Nothing recorded.");
+  return el("div", {class:"tablewrap"}, el("table", {}, [
+    el("thead", {}, el("tr", {}, head.map(h => el("th", {}, h)))),
+    el("tbody", {}, rows.map(r => el("tr", {}, r.map(c => (c instanceof Node && c.tagName === "TD") ? c : el("td", {}, c)))))]));
+}
+const num = (v, unit) => el("td", {class:"num"}, show(v) + (v != null && v !== "" && unit ? " " + unit : ""));
+const resultRows = (rs) => (rs||[]).map(r => [r.label, num(r.measured, r.unit), num(r.cited, r.unit), badge(r.kind), r.source || ""]);
+function moveTip(ev, text){ tip.textContent = text; tip.style.display = "block"; tip.style.left = (ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+const hideTip = () => { tip.style.display = "none"; };
+
+function lineChart(c){
+  const W = 560, H = 280, m = {l:62, r:12, t:10, b:34}, series = (c.series||[]).filter(s => s.x && s.x.length);
+  if (!series.length) return empty("No series recorded.");
+  const xs = series.flatMap(s => s.x), ys = series.flatMap(s => s.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), yLo = Math.min(...ys), yHi = Math.max(...ys);
+  const pad = (yHi - yLo) * 0.06 || 1, y0 = (c.y_min != null) ? c.y_min : yLo - pad, y1 = yHi + pad;
+  const px = (v) => m.l + (x1 === x0 ? 0.5 : (v - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const py = (v) => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const svg = svgEl("svg", {viewBox:`0 0 ${W} ${H}`, width:"100%", role:"img"});
+  for (let i = 0; i <= 4; i++){
+    const yv = y0 + (y1 - y0) * i / 4, xv = x0 + (x1 - x0) * i / 4;
+    svg.append(svgEl("line", {class:"axis", x1:m.l, x2:W - m.r, y1:py(yv), y2:py(yv)}));
+    const ty = svgEl("text", {x:m.l - 6, y:py(yv) + 4, "text-anchor":"end"}); ty.textContent = (yv !== 0 && Math.abs(yv) < 0.01) ? yv.toExponential(2) : yv.toPrecision(3); svg.append(ty);
+    const tx = svgEl("text", {x:px(xv), y:H - m.b + 15, "text-anchor":"middle"}); tx.textContent = String(Math.round(xv * 100) / 100); svg.append(tx);
+  }
+  const xl = svgEl("text", {x:(W + m.l) / 2, y:H - 4, "text-anchor":"middle"}); xl.textContent = c.x_label || ""; svg.append(xl);
+  series.forEach((s, i) => svg.append(svgEl("polyline", {fill:"none", stroke:`var(--s${i % 6 + 1})`, "stroke-width":2,
+    points:s.x.map((v, j) => px(v) + "," + py(s.y[j])).join(" ")})));
+  const cross = svgEl("line", {class:"axis", y1:m.t, y2:H - m.b, x1:0, x2:0, visibility:"hidden"}); svg.append(cross);
+  svg.addEventListener("mousemove", (ev) => {
+    const r = svg.getBoundingClientRect(), xv = x0 + ((ev.clientX - r.left) / r.width * W - m.l) / (W - m.l - m.r) * (x1 - x0);
+    const lines = series.map(s => { let b = 0; s.x.forEach((v, j) => { if (Math.abs(v - xv) < Math.abs(s.x[b] - xv)) b = j; }); return {s, b}; });
+    const at = lines[0].s.x[lines[0].b];
+    cross.setAttribute("x1", px(at)); cross.setAttribute("x2", px(at)); cross.setAttribute("visibility", "visible");
+    moveTip(ev, (c.x_label || "x") + " " + at + "\n" + lines.map(o => o.s.name + ": " + o.s.y[o.b]).join("\n"));
+  });
+  svg.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+  const legend = el("div", {class:"legend"}, series.map((s, i) => el("span", {}, [el("i", {style:`background:var(--s${i % 6 + 1})`}), s.name])));
+  const range = "y axis from " + y0.toPrecision(3) + " to " + y1.toPrecision(3) + (c.y_min != null ? (c.y_min === 0 ? " (starts at 0)" : " (starts at " + c.y_min + ")") : " (does not start at 0)");
+  return el("div", {}, [el("h3", {}, (c.title || "Chart") + (c.y_label ? " (" + c.y_label + ")" : "")), el("div", {class:"sub"}, range), legend, svg]);
+}
+
+function heatmap(h){
+  const rows = h.rows || [], cols = h.cols || [], vals = h.values || [];
+  if (!rows.length || !cols.length) return empty("No heat map recorded.");
+  const flat = vals.flat().filter(v => v != null), lo0 = Math.min(...flat), lo = Math.min(0, lo0), hi = Math.max(...flat);
+  const cell = Math.max(10, Math.min(34, Math.floor(430 / Math.max(rows.length, cols.length)))), L = 70, T = 62;
+  const vw = L + cols.length * cell + 6;
+  const svg = svgEl("svg", {viewBox:`0 0 ${vw} ${T + rows.length * cell + 6}`, width:"100%", style:`max-width:${vw * 1.5}px`, role:"img"});
+  rows.forEach((r, i) => { const t = svgEl("text", {x:L - 5, y:T + i * cell + cell / 2 + 4, "text-anchor":"end"}); t.textContent = String(r).slice(0, 9); svg.append(t); });
+  cols.forEach((c, j) => { const x = L + j * cell + cell / 2, t = svgEl("text", {x, y:T - 5, transform:`rotate(-55 ${x} ${T - 5})`}); t.textContent = String(c).slice(0, 9); svg.append(t); });
+  rows.forEach((r, i) => cols.forEach((c, j) => {
+    const v = vals[i] ? vals[i][j] : null;
+    const rect = svgEl("rect", {x:L + j * cell, y:T + i * cell, width:cell - 1, height:cell - 1, fill:"var(--s1)",
+      "fill-opacity": v == null ? 0 : (hi === lo ? 1 : 0.04 + 0.96 * (v - lo) / (hi - lo)), stroke:"var(--line)", "stroke-width":0.5});
+    rect.addEventListener("mousemove", (ev) => moveTip(ev, `row ${r}\ncol ${c}\nvalue ${v == null ? "empty" : v}`));
+    rect.addEventListener("mouseleave", hideTip);
+    svg.append(rect);
+  }));
+  return el("div", {}, [el("h3", {}, h.title || "Heat map"), el("div", {class:"sub"}, `min ${lo0}, max ${hi}; darker (scaled from 0) is larger; hover a cell for its value`), svg]);
+}
+
+function verdictCounts(){
+  const counts = {};
+  DATA.claims.forEach(c => { const v = c.verdict || "no verdict yet"; counts[v] = (counts[v] || 0) + 1; });
+  const hints = DATA.verdict_hints || {};
+  return el("div", {class:"grid panel"}, Object.entries(counts).map(([v, n]) => el("div", {class:"tile"}, [el("div", {class:"v"}, String(n)), el("div", {class:"l"}, v), hints[v] ? el("div", {class:"hint"}, hints[v]) : ""])));
+}
+
+const views = {
+  "Overview": () => {
+    const d = DATA, t = d.tests || {}, sc = d.scale || {}, done = d.steps.filter(s => ["green","reviewed","done"].includes(s.status)).length;
+    const mut = t.mutation || {};
+    return [
+      panel("Contribution", el("p", {}, d.paper.contribution || "Not written.")),
+      el("div", {class:"grid panel"}, [
+        ["Scale rung", show(sc.rung)], ["Steps done", `${done} / ${d.steps.length}`],
+        ["Topics", d.topics_executed || (String(d.topics.length) + " listed")], ["Tests passed", t.total == null ? "not run" : `${t.passed} / ${t.total}`],
+        ["Mutants killed", mut.total == null ? "not run" : `${mut.killed} / ${mut.total}`]
+      ].map(([l, v]) => el("div", {class:"tile"}, [el("div", {class:"v"}, v), el("div", {class:"l"}, l)]))),
+      verdictCounts(),
+      panel("What the claims show", list(d.verdict_summary)),
+      panel("Headline numbers", table(["Result","Here","Paper","Kind","Source"], resultRows(d.headline))),
+      panel("How it was scaled", [el("h3", {}, "The plan, line by line"), list(sc.plan_lines), el("h3", {}, "Changed values"), el("p", {}, sc.summary || "No scale plan recorded."), el("h3", {}, "What this run cannot show"), list(sc.cannot_show)])
+    ];
+  },
+  "Steps": () => {
+    const states = ["all", ...new Set(DATA.steps.map(s => s.status))];
+    const rows = DATA.steps.filter(s => stepFilter === "all" || s.status === stepFilter);
+    return [panel("Executable steps", [
+      el("div", {class:"chips"}, states.map(s => el("button", {class:"chip", type:"button", "aria-pressed": String(s === stepFilter), on:{click:() => { stepFilter = s; render(); }}}, s))),
+      table(["Step","Topic","Behavior","Paper source","Runs on","Status"], rows.map(s => [num(s.id), s.topic, s.behavior, s.source, s.run_where, badge(s.status)]))
+    ])];
+  },
+  "Architecture": () => {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const figs = (DATA.diagrams || []).map(g => el("figure", {}, [el("h3", {}, `${g.title} (${g.kind})`),
+      el("img", {src:(dark && g.src_dark) ? g.src_dark : g.src, alt:g.title}), el("figcaption", {}, g.caption || "")]));
+    return [panel("Workflow and architecture", figs.length ? figs : empty("No diagrams recorded."))];
+  },
+  "Topics": () => {
+    if (!DATA.topics.length) return [panel("Topics", empty("No topic executed yet."))];
+    const t = DATA.topics[Math.min(topicIdx, DATA.topics.length - 1)], run = t.run || {};
+    const chips = el("div", {class:"chips"}, DATA.topics.map((x, i) => el("button", {class:"chip", type:"button", "aria-pressed": String(i === topicIdx), on:{click:() => { topicIdx = i; render(); }}}, `${x.id} ${x.title}`)));
+    return [chips,
+      panel(`${t.id} ${t.title}` + (t.status_note ? ": status note" : ""), [el("div", {class:"sub"}, ["Paper source: " + show(t.source) + "  ", badge(t.status)]),
+        ...(t.status_note ? t.status_note.flatMap(n => [el("h3", {}, n.title), el("p", {class:"idea"}, n.text)]) : [
+        el("h3", {}, "The idea"), el("p", {class:"idea"}, t.idea || "Not written."),
+        el("div", {class:"cols"}, [
+          el("div", {}, [el("h3", {}, "Equation"), el("pre", {}, t.equation || "not recorded"), el("h3", {}, "Worked example by hand"), el("pre", {}, t.worked_example || "not recorded")]),
+          el("div", {}, [el("h3", {}, "Shapes for one input"), table(["Stage","Tensor","Shape"], t.shapes)])])])]),
+      panel("What was run", table(["Dataset","Config","Command","Where","Metrics file"], run.command ? [[show(run.dataset), show(run.config), run.command, show(run.where), show(run.metrics_file)]] : [])),
+      panel("Result", [table(["Result","Here","Paper","Kind","Source"], resultRows(t.results)),
+        el("div", {class:"cols"}, [t.chart ? lineChart(t.chart) : empty("No chart recorded."), t.heatmap ? heatmap(t.heatmap) : empty("No heat map recorded.")])]),
+      panel("Captured output", t.output ? el("pre", {}, t.output) : empty("No output captured.")),
+      panel("What this run does not show", list(t.limits))];
+  },
+  "Paper vs ours": () => {
+    return [
+      verdictCounts(),
+      panel("Claims", table(["Id","Claim","Paper","Here","Tolerance","Verdict","Kind","Evidence","Note"],
+        DATA.claims.map(c => [num(c.id), c.claim, num(c.paper_value, c.unit), num(c.our_value, c.unit), c.tolerance || "not set",
+          badge(c.verdict || "no verdict yet"), badge(c.kind), c.source || "", c.note || ""])))];
+  },
+  "Tests": () => {
+    const t = DATA.tests || {}, mut = t.mutation || {};
+    return [
+      el("div", {class:"grid panel"}, [["Tests", show(t.total)], ["Passed", show(t.passed)], ["Failed", show(t.failed)],
+        ["Mutants", show(mut.total)], ["Killed", show(mut.killed)], ["Survived", show(mut.survived)]]
+        .map(([l, v]) => el("div", {class:"tile"}, [el("div", {class:"v"}, v), el("div", {class:"l"}, l)]))),
+      panel("Evidence files", list([t.red_file && "RED: " + t.red_file, t.green_file && "GREEN: " + t.green_file, mut.note && "Mutation check: " + mut.note, t.check_file && "Checks (" + t.check_file + "): " + (t.check || []).join("; ")].filter(Boolean))),
+      panel("Test catalog", table(["Test","Behavior","Break it catches","Status"], (t.catalog||[]).map(c => [c.test, c.behavior, c.catches, badge(c.status)]))),
+      panel("Review findings", table(["#","Severity","Finding","Status"], (DATA.review||[]).map(r => [r.n, badge(r.severity), r.title, badge(r.status)])))];
+  },
+  "Limits": () => [panel("Deviations and limits", list(DATA.limits))]
+};
+
+function render(){
+  $("tabs").replaceChildren(...TABS.map(n => el("button", {type:"button", role:"tab", "aria-selected": String(n === tab), on:{click:() => { tab = n; render(); }}}, n)));
+  $("main").replaceChildren(...views[tab]());
+  hideTip();
+}
+function init(){
+  if (!DATA) { $("title").textContent = "No page data: run make results"; return; }
+  const p = DATA.paper;
+  document.title = p.title + " - results";
+  $("title").textContent = p.title;
+  $("meta").replaceChildren([p.authors, p.year].filter(Boolean).join(", ") + "  |  sprint " + show(DATA.sprint) + "  |  generated " + show(DATA.generated) + "  ",
+    p.url ? el("a", {href:p.url, rel:"noopener"}, "paper") : "");
+  $("theme").addEventListener("click", () => {
+    const dark = document.documentElement.getAttribute("data-theme") !== "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $("theme").textContent = dark ? "Light" : "Dark";
+    render();
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>

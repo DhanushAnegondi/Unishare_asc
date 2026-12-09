@@ -1,0 +1,15 @@
+# Failure modes: run trace
+
+What goes wrong when a report on a transcript is trusted without checking. Section names refer to [SKILL.md](../SKILL.md).
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Format drift | Every section reads `none` or a count is far too low | A Claude Code update renamed a record type or field the script matches | The reading notes tell you to open the transcript when a section is empty | `grep -c '"type":"assistant"' <session>.jsonl` is large while `Tool calls` is 0 |
+| Missing subagents | Main thread shows 3 calls and no subagent work for a run that delegated | The `<session-id>/subagents/` folder was moved or the path given was a copy of the session alone | The script reads the sibling folder of the file it is given | `Agents spawned` lists agents while `subagents` tool calls say `0` |
+| Skill used but not counted | A skill reads as unused | It was loaded by reading its `SKILL.md`, or preloaded by an agent definition, which leaves no `Skill` call | Reads of any `SKILL.md` are counted as `read:<folder>` | `grep -c SKILL.md <session>.jsonl` is above the Skills total |
+| Repeat that was legitimate | A repeated `git status` or test run flagged as a loop | Same input, different state: a rerun after an edit | Judge a repeat with the calls around it, not the count alone | Open the transcript at the call; an edit between the repeats means it is fine |
+| Hook counted as blocking when it only asked | `Hook blocks` lists a `PreToolUse` hook that the user approved | An ask decision is reported with the blocks | Read the hook's output in the transcript before calling it a block | The attachment's `stdout` holds `permissionDecision: ask` |
+| Hook that never ran looks harmless | `Hook blocks: none` is read as "the hook is fine" | The hook was not registered for that tool, or the run never hit its trigger | Item 2 of "What to do": a hook with no blocks is unproven, not good | The hook name is absent from the `Hooks` line |
+| Token totals off | Totals differ from the bill | A message streamed in several records is counted once; cache and retries differ in how they are billed | Treat tokens as relative sizes; cost comes from the transcript's own `cost-state` record when present | `Wall time` shows a cost, but tokens alone cannot reproduce it |
+| Agent trace missing or short | `--agents` finds no file, or fewer rows than agents spawned | The project had neither `.agent-brain` nor `STATE.md` when the agents ran, the hook is not installed, or the hook did not run at an agent's end, so a background agent has only its launch row | The hook writes nothing in a project that keeps no notes; a launch row has status `async_launched` and no counts until its end row arrives | `Agents spawned` in the transcript report lists more agents than the table has rows |
+| Live session read | Last records missing, or the run looks shorter | The transcript is still being written; a truncated last line is skipped | Run it again after the session ends | Two runs a minute apart give different counts |

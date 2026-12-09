@@ -1,0 +1,17 @@
+# Failure modes: engineering components (setup and routing)
+
+Drawn from [requests](requests.md), [how we built it](how-we-built.md) and this plugin's skill metadata.
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Site-only rule copied into a new project | A docs site grows a complexity toggle on every topic, a deep-dive panel, Snowflake-first CDC copy | `[project]` lines copied with the universal ones | Copy untagged lines only (80 of 108) | `grep -n -e 'complexity toggle' -e 'deep dive' -e skiper40 -e 'Snowflake streams' DESIGN.md` prints nothing unless the user asked |
+| Reversed rule copied with its predecessor | DESIGN.md says light first and dark first, or Firecrawl first and agent-browser first | "Reversal" lines carry both sides | Keep the later rule; later dates win | `grep -in -e 'dark.first' -e 'firecrawl.first' -e 'not captured' DESIGN.md` |
+| User-only skill called as a tool | Skill call refused for `learn-taste`, `pick-ui-library`, `prototype`, `review-animations` | Their frontmatter sets `disable-model-invocation: true` | Read the skill's SKILL.md from `skills/` instead | `grep -l 'disable-model-invocation: true' skills/*/SKILL.md` |
+| Products drawn without logos | Kafka or S3 as a labelled box in a `block-diagram` figure | Job routed by look ("boxes and arrows"), not by content | Any named product in the figure routes to `stack-diagram` | Compare node labels with the icon `manifest.json` names; any match in a block-diagram spec is a misroute |
+| Generic part falls back to grey | Grey tiles for API, cache, job | No role icon in the registry for that part | One colour icon per generic role (`topic-icons`) | A test that counts fallback tiles on every board and expects 0 |
+| Copied skill points at the old project | Paths such as `taste/decision-log.md` or `<source project>` in a new repo's skills | Skill copied without adaptation | Adapt-copy grep before first use | `grep -rn -e '<source project>' -e data_modeling -e taste/decision-log .claude/skills/` |
+| Installer wrote outside the project | Dozens of skills appear in the global folder; files outside `src/` | Third-party installers default to global scope (32 skills in the source project) | Run `--help` first; prefer project scope; list the global folder before and after | `ls ~/.claude/skills` before and after the install; compare the counts |
+| Decision with too few options | A choice logged with only the agent default and one other | Rule read as "two options" instead of "two alternatives to the first pick" | Three options per decision block: default A plus two others | A checker counts option lines per block and fails under 3 |
+| Page composed from unapproved parts | Page shows a component that never had its own lab route | Building the page before the component ticket closed | Lab route per component and view, light then dark, approved first | Every component a page imports has an approved status in the decision log |
+| Desk drawing shrunk onto a phone | Board text under 9 px at 390 wide | One composition scaled down | Own phone composition | At 390 x 844, smallest rendered SVG text size (`getBoundingClientRect().height` of each `text`) is 9 px or more |
+| Passing tests, broken render | Square chips, raw markdown pipes on a built page | Tests assert helpers or labels, not the composite | Look at every composite; a build check for literal markdown | `grep -rl --include='*.html' '^[|].*[|]$' <build output>` prints nothing |

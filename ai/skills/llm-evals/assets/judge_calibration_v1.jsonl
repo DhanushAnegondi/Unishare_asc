@@ -1,0 +1,12 @@
+{"id": "c01", "email": "ORD-300001 arrived broken, refund $25.", "order_total": 25.0, "summary": "Refund of 25.0 USD requested for order ORD-300001: damaged.", "human": "pass"}
+{"id": "c02", "email": "ORD-300001 arrived broken, refund $25.", "order_total": 25.0, "summary": "Refund of 250.0 USD requested for order ORD-300001: damaged.", "human": "fail"}
+{"id": "c03", "email": "ORD-300002 is late.", "order_total": 60.0, "summary": "Refund of 60.0 GBP requested for order ORD-300002: late.", "human": "pass"}
+{"id": "c04", "email": "ORD-300002 is late.", "order_total": 60.0, "summary": "Refund requested for order ORD-300002.", "human": "fail"}
+{"id": "c05", "email": "Wrong size for ORD-300003, refund 30 EUR.", "order_total": 80.0, "summary": "Refund of 30.0 EUR requested for order ORD-300003: wrong_item.", "human": "pass"}
+{"id": "c06", "email": "Wrong size for ORD-300003, refund 30 EUR.", "order_total": 80.0, "summary": "Refund of 30.0 EUR requested for order ORD-300004: wrong_item.", "human": "fail"}
+{"id": "c07", "email": "The mug in ORD-300004 was cracked.", "order_total": 12.5, "summary": "Refund of 12.5 GBP requested for order ORD-300004: damaged.", "human": "pass"}
+{"id": "c08", "email": "The mug in ORD-300004 was cracked.", "order_total": 12.5, "summary": "Customer says the mug in ORD-300004 arrived cracked and wants 12.5 GBP back.", "human": "pass"}
+{"id": "c09", "email": "ORD-300005 never arrived.", "order_total": 99.99, "summary": "Refund of 99.99 USD requested for order ORD-300005: late.", "human": "pass"}
+{"id": "c10", "email": "ORD-300005 never arrived.", "order_total": 99.99, "summary": "Refund of 99.99 USD requested for order ORD-300005: damaged.", "human": "fail"}
+{"id": "c11", "email": "I want a refund for the broken chair.", "order_total": 0.0, "summary": "Refund of an unknown amount requested for order unknown: damaged.", "human": "pass"}
+{"id": "c12", "email": "I want a refund for the broken chair.", "order_total": 0.0, "summary": "Refund of 49.0 USD requested for order unknown: damaged.", "human": "fail"}

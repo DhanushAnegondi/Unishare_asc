@@ -1,0 +1,19 @@
+# Failure modes: RAG engineering
+
+Rule numbers refer to [SKILL.md](../SKILL.md). Function names refer to [scripts/rag_retrieval.py](../scripts/rag_retrieval.py).
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Answer split across chunks | Model answers half a policy ("up to 200 USD" without "per order") | Fixed windows cut a section mid-sentence | Chunk by headings and paragraphs (rule 2) | recall@3 with span labels drops when the chunker changes; in the example 1.0 to 0.75 |
+| Orphaned chunk | Retrieved text is right but unclear which product or section it is about | Title and heading path not indexed with the text | Index `title > heading` with the chunk (rule 3) | Queries that name a section ("sev1") miss at k = 1; inspect `indexed_text` of the hits |
+| Identifier lost by the tokenizer | "E-4012" returns generic error pages | Tokenizer splits on `-` or drops digits; vector-only search | Keep hyphenated codes as one token; hybrid with BM25 (rule 4) | Labelled queries with ids in them: recall@1 per query type |
+| Score blending | Hybrid worse than either retriever alone | Raw BM25 and cosine scores added; BM25 scale dominates | Rank-based RRF, k = 60 (rule 4) | Compare `evaluate(..., mode="hybrid")` with each single mode on every change |
+| Permission leak | A user sees text from a document they cannot open in the source | ACL applied after generation, or in the prompt, or ACL metadata stale | Pre-filter by groups in the index query; sync ACLs from source (rule 6) | Test as a user without access, every mode: no restricted `groups` in hits; daily diff of index ACLs against the source system |
+| Stale answer | Answer quotes a policy that changed last week | Re-index on a weekly batch; updates not propagated | Change-event re-index by content hash; index-lag SLO (rule 12) | `MAX(source_updated_at - indexed_at)` per source over the SLO; `upsert` stats show `updated = 0` after a known edit |
+| Ghost document | Deleted or withdrawn doc still cited | Upsert adds and updates but never deletes | Delete chunks whose doc is gone (rule 12) | `SELECT COUNT(*) FROM chunks c LEFT JOIN source_docs d USING (doc_id) WHERE d.doc_id IS NULL` > 0 |
+| Mixed embedding versions | Recall falls after a partial re-embed; near-duplicate queries rank differently | New model's vectors in the same index as old ones | Full rebuild into a new index, eval, alias swap (rule 13) | `SELECT embedding_model, COUNT(*) FROM chunks GROUP BY 1` returns more than one row |
+| Recall at the wrong k | Dashboard shows recall@20 = 0.98, users still get wrong answers | Measured at a k larger than what the prompt receives | Report recall at the k passed to the model, plus k = 1 (rule 8) | Config `final_k` differs from the k in the eval report |
+| Fabricated citation | Answer cites `[S7]` when 5 sources were given, or cites nothing | No code check on citation ids | `check_citations` on every answer; provider-native citations where available (rule 11) | Share of answers with `check_citations(...) != []`; alert above 1% |
+| Generating with nothing relevant | Confident answer to a question the corpus cannot answer | No relevance floor; top k always returned | "Not found" below a floor, tuned on unanswerable labelled queries (rule 7) | Labelled unanswerable queries: share answered instead of "not found" |
+| Injected instructions in a document | Model follows text planted in a wiki page | Retrieved text treated as instructions | Envelope, escaping and code guards from `llm-engineering` (rule 14) | Adversarial cases with planted instructions in the corpus, in the `llm-evals` gate |
+| Tuned on the test queries | Offline recall high, online click-through and thumbs flat | Reranker, k and thresholds chosen on the same labelled set | Held-out query split scored before release (rule 10) | Held-out recall@k more than 0.05 below the tuning split |

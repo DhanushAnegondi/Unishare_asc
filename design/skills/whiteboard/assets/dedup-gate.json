@@ -1,0 +1,23 @@
+{
+ "title": "Nightly orders merge: duplicate-key gate",
+ "intro": "Run of 2026-11-28 against an in-memory SQLite 3.45.1 copy of stg_orders.",
+ "nodes": [
+  {"id": "stage", "label": "stg_orders"},
+  {"id": "check", "label": "duplicate check"},
+  {"id": "merge", "label": "merge"},
+  {"id": "target", "label": "orders"}
+ ],
+ "steps": [
+  {"title": "Count the staged rows", "text": "Two loads landed in staging overnight.", "highlight": "stage",
+   "code": "SELECT COUNT(*) FROM stg_orders;", "panels": [{"label": "rows", "text": "6"}]},
+  {"title": "Find keys that arrived twice", "text": "Any order_id with more than one row needs a winner before the merge.", "highlight": "check",
+   "code": "SELECT order_id, COUNT(*) AS n FROM stg_orders\nGROUP BY order_id HAVING n > 1;",
+   "panels": [{"label": "duplicate keys", "text": "order_id 103: 2 rows"}]},
+  {"title": "Keep the latest row per key", "text": "ROW_NUMBER over loaded_at, newest first; only rank 1 is inserted.", "highlight": "merge",
+   "code": "INSERT INTO orders SELECT order_id, amount_cents, loaded_at FROM (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY order_id ORDER BY loaded_at DESC) AS rn\n  FROM stg_orders) WHERE rn = 1;",
+   "panels": [{"label": "winner for 103", "text": "loaded_at 2026-11-28T02:04:12Z"}]},
+  {"title": "Check the target", "text": "One row per key; order 103 carries the later amount.", "highlight": "target",
+   "code": "SELECT COUNT(*), SUM(amount_cents) FROM orders;",
+   "panels": [{"label": "rows", "text": "5"}, {"label": "sum amount_cents", "text": "9050"}, {"label": "order 103 amount_cents", "text": "950"}]}
+ ]
+}

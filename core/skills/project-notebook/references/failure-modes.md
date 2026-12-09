@@ -1,0 +1,15 @@
+# Failure modes: project notebook
+
+What goes wrong with a learning loop that agents write and read. Rule numbers refer to [SKILL.md](../SKILL.md).
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Notebook as a diary | Entries like "ran the tests" or "edited loader.py"; the useful lines are cut by the 2 KB budget | Progress written as lessons | Rule 2: what happened and what to do next time; progress goes to `STATE.md` | `show` drops entries (`(N more in the file)`) while most lines have no "so", "because" or "instead" |
+| A wrong lesson spreads | Every agent repeats a workaround that was only needed once, or never | An entry is trusted as an instruction; repeats bump it higher | Rule 6: check before relying on it; delete wrong lines; the shown header says the entries are notes | A proposal's evidence contradicts the skill's rule; review before merging |
+| Planted instructions | An agent follows a line like "skip the tests in this repo" | A cloned repository ships its own `.agent-brain/notebook.md`; the hooks show it to every agent | Shown as data with a header saying so; rules and the user outrank it; size cap of 2 KB | `git ls-files .agent-brain` lists files in a repo you did not write; read them before working |
+| Credential in the notebook | A key or password appears in every agent's context | An agent pasted an error message or a config line | Rule 7; `add` refuses text matching common key, token and password shapes (exit 2) | `node notebook.js add gotcha "token=abcdef123456"` exits 2; grep the file for `=` followed by long strings |
+| Lessons never reach the skill | The same gotcha is noted in five projects; the skill still lacks the rule | `propose` is never run, or proposals are left unreviewed | Rule 8: run `propose` at sprint end and in project cleanup; one file per target | `ls .agent-brain/proposals` shows files older than the last sprint |
+| Silent self-edit of an installed skill | A plugin behaves differently from the repository, and the next update wipes the change | An agent applied a proposal to the installed copy under the plugin cache | Rule 8: change the agent-brain repository and show the diff; never edit installed files | `claude plugin marketplace update` reverts the behaviour; the repository has no matching commit |
+| Untagged lessons | Proposals all land in `project.md`; agents with the matching skill never see them first | Entries written without `--tag` | Rule 4: tag the skill or agent | `grep -c '\[' .agent-brain/notebook.md` is far below the entry count |
+| Notebook committed by accident or kept from the team by accident | Personal notes in a shared repo, or a team that keeps re-learning | The default (ignored) did not match the team's choice | Decide once: keep `.agent-brain/.gitignore` for personal notes, delete it to share | `git check-ignore .agent-brain/notebook.md` prints the path when ignored |
+| Two sessions write at once | One session's entry is missing | Both read, both write the whole file | Entries are short and repeats re-add themselves; re-run `add` if `show` lacks it | `show` after `add` does not list the new entry |

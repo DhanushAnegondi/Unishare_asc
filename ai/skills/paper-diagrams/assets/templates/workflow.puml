@@ -1,0 +1,37 @@
+@startuml workflow
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #44546A
+skinparam activity {
+  BackgroundColor #EAF1FB
+  BorderColor #44546A
+}
+title <paper title> - workflow (paper / here)
+
+legend right
+  |= Color |= Meaning |
+  |<#EAF1FB>| component from the paper |
+  |<#FDE9D0>| deviation, see docs/deviations.md |
+endlegend
+
+start
+:Load dataset
+(Sec. <n>);
+:Prepare data
+(Sec. <n>);
+:Subset to laptop scale
+(scale plan); <<#FDE9D0>>
+repeat
+  :Forward pass
+  (Eq. <n>);
+  :Loss
+  (Eq. <n>);
+  :Update parameters;
+repeat while (budget left?) is (yes)
+->no;
+:Evaluate metric
+(Table <n>);
+stop
+@enduml

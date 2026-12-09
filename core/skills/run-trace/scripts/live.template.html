@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live agent session</title>
+<style>
+:root{--bg:#fff;--surface:#f4f6f9;--ink:#1b2430;--muted:#566173;--line:#d3d9e2;--accent:#1f5fd6;--on-accent:#fff;
+  --done:#1f8a5b;--stop:#6b7787;--over:#c23b3b;--launch:#3f8db5}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--surface:#1a2029;--ink:#e6e9ee;--muted:#a1abb8;--line:#2d3642;--accent:#6aa2ff;--on-accent:#0b1220;
+  --done:#3fb27f;--stop:#8c98a8;--over:#ef6b6b;--launch:#6db6dd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px;line-height:36px;margin:0 0 4px}
+h2{font-size:20px;line-height:28px;margin:32px 0 8px}
+p{margin:0}
+.muted{color:var(--muted)}
+.num{font-size:14px;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:8px}
+.warn{color:var(--over);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.s-running{--c:var(--launch)}.s-done{--c:var(--done)}.s-idle{--c:var(--stop)}.s-failed{--c:var(--over)}
+.chip{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;border:1px solid var(--line)}
+.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:4px}
+.s-running .chip::before{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.tree{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.kids{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0 12px;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.node{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}
+.box{width:240px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px}
+.box[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.box .bn{font-weight:600;overflow-wrap:anywhere}
+.box .bd{color:var(--muted);overflow-wrap:anywhere}
+.box ul{list-style:none;margin:4px 0 0;padding:0;font-size:12px;color:var(--muted)}
+.box li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel{border:1px solid var(--line);border-radius:8px;padding:16px;min-height:120px;max-height:720px;overflow:auto}
+.panel h3{font-size:18px;line-height:24px;margin:0}
+.panel h4{font-size:14px;margin:12px 0 4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--surface);border-radius:4px;padding:8px;max-height:280px;overflow:auto}
+.scene{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;overflow-x:auto}
+svg{display:block;width:100%;min-width:640px;height:auto}
+svg text{fill:var(--muted);font-size:11px}
+.bar-s-running{fill:var(--launch)}.bar-s-done{fill:var(--done)}.bar-s-idle{fill:var(--stop)}.bar-s-failed{fill:var(--over)}
+.mk{fill:var(--ink)}.mk-m{fill:var(--accent)}.axis{stroke:var(--line)}
+.msgs{list-style:none;margin:0;padding:0}
+.msgs li{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;overflow-wrap:anywhere}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.s-running .chip::before{animation:none}}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}}
+@media (max-width:560px){h1{font-size:24px;line-height:32px}.node,.box{width:100%}.tree,.kids{min-width:0;max-width:100%}.kids{margin-left:0;padding-left:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Live agent session</h1>
+<p class="muted" id="who"></p>
+<div class="bar"><span id="state" aria-live="polite"></span><span id="conn" class="warn" aria-live="polite"></span></div>
+<p class="muted num" id="counts" style="margin-top:4px"></p>
+<h2>Delegation</h2>
+<div class="stage">
+  <div id="tree" class="tree"></div>
+  <aside class="panel" id="detail" aria-live="polite"></aside>
+</div>
+<h2>Timeline</h2>
+<div class="scene"><svg id="tl" role="img" aria-label="Timeline: one lane per agent, a bar from start to end"></svg></div>
+<h2>Communication</h2>
+<ul class="msgs" id="comm"></ul>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+let D = JSON.parse(document.getElementById('data').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const S = { sel: null, open: new Set(), lastOk: Date.now(), raw: null };
+const num = (v) => (v == null ? '-' : Number(v).toLocaleString('en-US'));
+const typeOf = (a) => (a.type || 'agent').split(':').pop();
+const nameOf = (a) => (a.id === 'lead' ? 'lead' : a.description || typeOf(a)); // several agents share a type; the description tells them apart
+const hms = (ms) => new Date(ms).toLocaleTimeString('en-GB');
+const ms = (ts) => (ts ? Date.parse(ts) : NaN);
+const now = () => Date.parse(D.generated);
+const find = (id) => D.agents.find((a) => a.id === id);
+const label = (id) => { const a = find(id); return a ? nameOf(a) : id; };
+const mins = (a) => (Number.isNaN(ms(a.start)) ? '-' : (((a.end ? ms(a.end) : now()) - ms(a.start)) / 60000).toFixed(1));
+
+function box(a) {
+  const recent = a.recent.slice(-3).map((c) => `<li>${esc(c.name)} ${esc(c.arg)}</li>`).join('');
+  return `<div class="box s-${a.state}" role="button" tabindex="0" data-id="${esc(a.id)}" aria-pressed="${S.sel === a.id}">`
+    + `<div class="bn">${esc(nameOf(a))} <span class="chip">${esc(a.state)}</span></div>`
+    + (a.id !== 'lead' ? `<div class="bd">${esc(typeOf(a))}</div>` : '')
+    + `<div class="num muted">${num(a.calls)} calls, ${num(a.tokens)} tokens, ${mins(a)} min</div>${recent ? `<ul>${recent}</ul>` : ''}</div>`;
+}
+function node(a) {
+  const kids = D.agents.filter((x) => x.parent === a.id);
+  return `<div class="node">${box(a)}${kids.length ? `<div class="kids">${kids.map(node).join('')}</div>` : ''}</div>`;
+}
+
+function drawHead() {
+  const n = D.agents.length - 1, cnt = (st) => D.agents.filter((a) => a.id !== 'lead' && a.state === st).length, run = cnt('running'), fail = cnt('failed');
+  $('#who').textContent = `Session ${D.session}, project ${D.project}`;
+  $('#counts').textContent = `${n} agents, ${run} running, ${n - run - fail} done, ${fail} failed, ${D.agents.reduce((s, a) => s + a.calls, 0)} tool calls, ${D.messages.length} messages`;
+  drawState();
+}
+function drawState() {
+  $('#state').textContent = D.live ? `Live, updated ${Math.round((Date.now() - S.lastOk) / 1000)} s ago` : `Snapshot ${new Date(D.generated).toLocaleString('en-GB')}`;
+}
+
+function drawTree() {
+  $('#tree').innerHTML = node(D.agents[0]) + (D.agents.length > 1 ? '' : '<p class="empty">No agents spawned yet</p>');
+}
+
+function drawDetail() {
+  const a = find(S.sel);
+  if (!a) { S.sel = null; $('#detail').innerHTML = '<p class="muted">Click or press Enter on an agent to see its brief, handoff, messages and tool counts.</p>'; return; }
+  const msgs = D.messages.filter((m) => m.from === a.id || m.to === a.id);
+  $('#detail').innerHTML = `<h3>${esc(nameOf(a))} <span class="chip s-${a.state}">${esc(a.state)}</span></h3>`
+    + `<p class="muted">${esc(a.type)}${a.model ? `, ${esc(a.model)}` : ''}${a.phase ? `, ${esc(a.phase)}` : ''}${a.background ? ', background' : ''}</p>`
+    + `<p class="num">${num(a.calls)} calls, ${num(a.errors)} errors, ${num(a.tokens)} tokens, ${mins(a)} min</p>`
+    + `<h4>Tools</h4><p class="num">${Object.entries(a.tools).map(([k, v]) => `${esc(k)} ${v}`).join(', ') || 'none yet'}</p>`
+    + `<h4>Brief</h4><pre>${esc(a.brief || 'none')}</pre><h4>Handoff</h4><pre>${esc(a.handoff || 'not yet')}</pre>`
+    + `<h4>Messages</h4><p class="num">${msgs.map((m) => `${esc(label(m.from))} -> ${esc(label(m.to))}, ${esc(m.kind)}`).join('<br>') || 'none'}</p>`;
+}
+
+function drawTimeline() {
+  const t0 = Math.min(...D.agents.map((a) => ms(a.start)).filter((v) => !Number.isNaN(v)), ...D.messages.map((m) => ms(m.ts)).filter((v) => !Number.isNaN(v)), now());
+  const last = D.agents.some((a) => !a.end) ? now() : Math.max(...D.agents.map((a) => ms(a.end)), ...D.messages.map((m) => ms(m.ts)).filter((v) => !Number.isNaN(v))); // a finished session is not squashed by the time since
+  const t1 = Math.max(last, t0 + 1000), L = 150, W = 960, H = 24, top = 20;
+  const x = (v) => L + ((v - t0) / (t1 - t0)) * (W - L - 16);
+  const lane = (id) => D.agents.findIndex((a) => a.id === id);
+  let out = '';
+  for (let i = 0; i <= 4; i++) { const v = t0 + ((t1 - t0) * i) / 4; out += `<line class="axis" x1="${x(v).toFixed(1)}" x2="${x(v).toFixed(1)}" y1="${top - 4}" y2="${top + D.agents.length * H}"/><text x="${x(v).toFixed(1)}" y="12" text-anchor="${i === 4 ? 'end' : i ? 'middle' : 'start'}">${hms(v)}</text>`; }
+  D.agents.forEach((a, i) => {
+    const y = top + i * H, s = ms(a.start), e = a.end ? ms(a.end) : t1;
+    out += `<text x="4" y="${y + 15}">${esc(nameOf(a).slice(0, 22))}</text>`;
+    if (Number.isNaN(s)) return;
+    out += `<rect class="bar-s-${a.state}" x="${x(s).toFixed(1)}" y="${y + 5}" width="${Math.max(3, x(e) - x(s)).toFixed(1)}" height="14" rx="3"><title>${esc(nameOf(a))}, ${esc(a.state)}</title></rect>`;
+    if (a.id !== 'lead') out += `<circle class="mk" cx="${x(s).toFixed(1)}" cy="${y + 12}" r="3"><title>brief</title></circle>`;
+    if (a.end) out += `<rect class="mk" x="${(x(e) - 3).toFixed(1)}" y="${y + 9}" width="6" height="6" transform="rotate(45 ${x(e).toFixed(1)} ${y + 12})"><title>handoff</title></rect>`;
+  });
+  for (const m of D.messages) if (m.kind === 'message' && lane(m.from) >= 0 && !Number.isNaN(ms(m.ts))) out += `<circle class="mk-m" cx="${x(ms(m.ts)).toFixed(1)}" cy="${top + lane(m.from) * H + 12}" r="4"><title>${esc(label(m.from))} -> ${esc(label(m.to))}</title></circle>`;
+  $('#tl').setAttribute('viewBox', `0 0 ${W} ${top + D.agents.length * H + 8}`);
+  $('#tl').innerHTML = out;
+}
+
+function drawComm() {
+  $('#comm').innerHTML = D.messages.map((m) => {
+    const k = `${m.ts}|${m.from}|${m.to}|${m.kind}`;
+    return `<li><div class="num muted">${esc(label(m.from))} -> ${esc(label(m.to))}, ${esc(m.kind)}, ${Number.isNaN(ms(m.ts)) ? 'no time' : hms(ms(m.ts))}</div>`
+      + `<details data-k="${esc(k)}"${S.open.has(k) ? ' open' : ''}><summary>${esc((m.text || '(empty)').replace(/\s+/g, ' ').slice(0, 100))}</summary><pre>${esc(m.text)}</pre></details></li>`;
+  }).join('') || '<li class="empty">No messages yet</li>';
+}
+
+function render() {
+  const f = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id;
+  drawHead(); drawTree(); drawDetail(); drawTimeline(); drawComm();
+  if (f) { const el = document.querySelector(`.box[data-id="${CSS.escape(f)}"]`); if (el) el.focus(); }
+}
+
+function pick(el) { const b = el.closest('.box'); if (b) { S.sel = S.sel === b.dataset.id ? null : b.dataset.id; render(); } }
+$('#tree').addEventListener('click', (e) => pick(e.target));
+$('#tree').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); } });
+document.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.k; if (k) { if (e.target.open) S.open.add(k); else S.open.delete(k); } }, true);
+
+async function poll() {
+  try {
+    const r = await fetch('data.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(String(r.status));
+    const raw = await r.text();
+    S.lastOk = Date.now();
+    $('#conn').textContent = '';
+    if (raw !== S.raw) { S.raw = raw; D = JSON.parse(raw); render(); } else drawState();
+  } catch (e) { $('#conn').textContent = 'Connection lost, retrying'; }
+}
+
+render();
+if (D.live) { setInterval(poll, 2000); setInterval(drawState, 1000); }
+</script>
+</body>
+</html>

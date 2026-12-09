@@ -1,0 +1,16 @@
+# Failure modes: debugging
+
+Ways a debugging session ends with a "fix" that is not one. Rule numbers refer to [SKILL.md](../SKILL.md); commands are in [playbooks](playbooks.md).
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Shotgun edits | Several files changed, the error moved, nobody can say which change mattered | Edits made before a hypothesis; two changes per run | Rule 5: one written hypothesis, one change, one run | The PR diff has changes no line of the cause statement explains; `git stash` of any one hunk does not bring the failure back |
+| Fixing without a repro | Bug "fixed", reopens next week | The failure was never reproduced, so the fix was never seen to matter | Rule 1: record the failing command and output before editing | No failing output before the fix in the PR or notes |
+| Symptom patched | Error gone, wrong data stays or moves downstream | `try/except`, a retry, `distinct`, `coalesce` or a widened tolerance placed where the error showed | Rule 7: name the root cause; a guard is added only with the cause fixed | Cause statement describes where it failed, not why; new `except Exception`, `distinct` or `retry` in the diff |
+| Last line of the trace read | Time spent on a `KeyError` that was a consequence | Chained exceptions: the first cause is higher in the output (`During handling of the above exception...`, `The above exception was the direct cause...`) | Rule 2: read the first exception in the chain and the first frame in own code | Output contains a chained-exception banner and the notes name only the last one |
+| Bisect on a flaky or skipped signal | Bisect names an unrelated commit | Repro fails intermittently, or unbuildable commits counted as bad | Make the repro deterministic first; exit 125 for commits that do not build | Rerun the named commit and its parent 5 times each: results not stable |
+| One instance fixed | Same bug class returns in another module | Fix made only where it was reported | Rule 7: search the pattern repo-wide and list every hit | `rg` for the bug's pattern still returns hits outside the fix |
+| Regression test that never failed | Test passes before and after the fix | Written after the fix, or it does not exercise the failing path | Rule 8: run it against the unfixed code and keep the failing output | No failing run of the new test is recorded |
+| Debug code shipped | Prints, `breakpoint()` or verbose logging in prod | Instrumentation not removed | Rule 6: label it and grep before commit | `git diff --cached` contains `DEBUG(`, `breakpoint()`, `print(` in non-CLI code, or `pdb` |
+| Environment difference ignored | "Works on my machine"; CI or prod still fails | Local repro used other versions, time zone, locale, data or flags | CI-only playbook: same image, versions and env vars as the failing run | Versions and env vars in the failing log differ from the local run's |
+| Data bug debugged at the end | Hours spent on the mart query while the duplicates came from staging | Started at the visible output, not at the first wrong stage | Count rows and distinct keys at every stage first | Stage counts were never compared, or the first divergent stage is upstream of the edited file |

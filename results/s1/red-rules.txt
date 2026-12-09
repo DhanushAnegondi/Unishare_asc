@@ -1,0 +1,4 @@
+ERROR: test_rules_are_real_files_in_claude_rules_and_manifest (test_attach.AttachTest.test_rules_are_real_files_in_claude_rules_and_manifest)
+ERROR: test_sync_refreshes_rules_but_keeps_a_project_rules_file (test_attach.AttachTest.test_sync_refreshes_rules_but_keeps_a_project_rules_file)
+Ran 20 tests in 4.673s
+FAILED (errors=2)

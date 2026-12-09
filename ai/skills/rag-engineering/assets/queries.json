@@ -1,0 +1,170 @@
+{
+ "_meta": {
+  "queries": "handbook-retrieval",
+  "version": "v1",
+  "created": "2026-11-28",
+  "labels": "a chunk is relevant when it belongs to answer_doc and contains answer_text"
+ },
+ "queries": [
+  {
+   "id": "q01",
+   "query": "how do I roll back a bad release",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "deploy-process",
+   "answer_text": "redeploy the previous tag"
+  },
+  {
+   "id": "q02",
+   "query": "what does error E-4012 mean",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "api-errors",
+   "answer_text": "access token presented by the client has expired"
+  },
+  {
+   "id": "q03",
+   "query": "who gets paged at night",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "oncall",
+   "answer_text": "primary on-call engineer is paged"
+  },
+  {
+   "id": "q04",
+   "query": "how long are application logs kept",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "data-retention",
+   "answer_text": "Application logs are kept for 30 days"
+  },
+  {
+   "id": "q05",
+   "query": "can I expense a new monitor",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "expenses",
+   "answer_text": "Monitors, keyboards and headsets up to 400 USD"
+  },
+  {
+   "id": "q06",
+   "query": "VPN keeps disconnecting",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "vpn-access",
+   "answer_text": "switch the client to the TCP transport"
+  },
+  {
+   "id": "q07",
+   "query": "what counts as a sev1",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "incident-severity",
+   "answer_text": "customer-facing outage, data loss"
+  },
+  {
+   "id": "q08",
+   "query": "salary band for senior engineers",
+   "groups": [
+    "all",
+    "hr"
+   ],
+   "answer_doc": "salary-bands",
+   "answer_text": "Senior engineer band runs from level 5"
+  },
+  {
+   "id": "q09",
+   "query": "largest refund without manager approval",
+   "groups": [
+    "all",
+    "support"
+   ],
+   "answer_doc": "refund-policy",
+   "answer_text": "refund up to 200 USD per order"
+  },
+  {
+   "id": "q10",
+   "query": "turn on a feature for some users only",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "deploy-process",
+   "answer_text": "enable a code path for a percentage of users"
+  },
+  {
+   "id": "q11",
+   "query": "which error code means upstream timeout",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "api-errors",
+   "answer_text": "did not answer within the gateway deadline"
+  },
+  {
+   "id": "q12",
+   "query": "how quickly must a page be acknowledged",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "oncall",
+   "answer_text": "Acknowledge a page within 5 minutes"
+  },
+  {
+   "id": "q13",
+   "query": "deleting customer data after account closure",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "data-retention",
+   "answer_text": "deleted 90 days after the account closes"
+  },
+  {
+   "id": "q14",
+   "query": "who approves travel",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "expenses",
+   "answer_text": "direct manager approves travel"
+  },
+  {
+   "id": "q15",
+   "query": "how many requests per minute per key",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "api-errors",
+   "answer_text": "600 requests per minute"
+  },
+  {
+   "id": "q16",
+   "query": "are backup restores tested",
+   "groups": [
+    "all",
+    "eng"
+   ],
+   "answer_doc": "data-retention",
+   "answer_text": "Restores are tested every quarter"
+  }
+ ]
+}

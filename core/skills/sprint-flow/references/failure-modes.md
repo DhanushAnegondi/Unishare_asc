@@ -1,0 +1,16 @@
+# Sprint flow: failure modes
+
+Ways tracked work goes wrong between intake and close.
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Parallel tickets share a path | Two workers' handoffs both list the same file; merge conflict | Owned paths written per ticket without a cross-check | Check ownership against the dependency graph before dispatch | `check_tickets.py` from the worked example exits 1; or the same path in two concurrent handoffs' `Changed:` lines |
+| Dependency cycle or missing edge | A worker blocks on a ticket that waits on it, or starts before its input exists | `Depends on` filled from memory, not from interfaces | Derive edges from consumed interfaces (table, function, file) | `graphlib.TopologicalSorter(graph).static_order()` raises `CycleError`; a ticket reading a file another ticket owns without an edge |
+| Ticket with no observable check | "Done" argued from a diff | Acceptance column holds prose ("works", "handles late data") | Every ticket ends in a command or procedure with an expected result | `awk -F'\|' '$2 ~ /[0-9]/ {print $2, $7}' sprint-plan.md` lists each ticket's acceptance cell; any cell without a command, test id or query fails |
+| Speculative later-wave tickets | Numbered tickets for s4 and s5 in the current plan | Roadmap expanded into tickets before current evidence | Later waves stay outcome lines | Ticket count in `## Current tickets` exceeds the current slice; tickets reference paths that do not exist yet |
+| Exit run on stale state | Sprint closed green; main fails the same command | Exit commands taken from builders' runs or run before the last merge | Rerun every named exit on the merged revision at close | Exit output timestamps or revision older than the last merge commit (`git log -1 --format=%cI`) |
+| Unavailable exit reported as N/A | "make test-integration: N/A" while Docker was down | Missing capability treated as inapplicable | Unavailable exit keeps the sprint open | Close report lists a named exit with N/A or without an output path |
+| Design check skipped for a state change | Ticket 01 changed `pipeline_state` with no prior review | Intake step 4 treated as optional at High | High contract, state, security or control changes get an independent design check before dependent tickets start | Review record dated after the first commit on the ticket's branch |
+| Spec drift | Tickets build something the spec does not describe | Scope changed during implementation; spec not updated | Spec edits recorded with the user's agreement before tickets change | Each ticket outcome maps to a spec acceptance line; a ticket with no matching line |
+| Handoff appended to the wrong ticket | Ticket 02 Comments hold 03's evidence | Worker wrote to the first open ticket file | Handoff header names the ticket id; orchestrator checks it on persist | Handoff `Changed:` paths fall outside the owning ticket's Owned paths |
+| Replan trigger hit, plan unchanged | Work continues after a trigger listed in `## Replan triggers` occurred | Triggers listed but not checked at each handoff | Check triggers on every handoff; a hit returns the sprint to Align/Plan | A logged finding whose text matches a listed trigger, with no plan revision after it |

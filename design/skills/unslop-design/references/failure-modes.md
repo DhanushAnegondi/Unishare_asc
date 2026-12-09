@@ -1,0 +1,17 @@
+# Failure modes: unslop design
+
+Edge cases in applying [the rules file](AVOID_AI_SLOP_DESIGN.md); the scanner in the [worked example](worked-example.md)
+catches the text-level ones.
+
+| Failure | Symptom | Cause | Guard | How to detect |
+|---|---|---|---|---|
+| Budget counted per component | Every lab route passes; the composed page carries 4 or more tells | Tells counted where components are approved, not where they are composed | Count on the composed page | Run the tell count on each built page route, not on lab routes |
+| Tell shipped by a kit default | Sections fade in on scroll (tell 19) though nobody asked | A motion or UI kit's reveal component used for captions or sections | Motion only on a state change or input | `grep -rn -e whileInView -e IntersectionObserver -e InView src/` finds no section reveal |
+| More than one glass element | Header capsule and a hover card both blur what is behind them | Glass added per component; fix 6 allows one element | One glass element per view; the requested header capsule spends it | In the page: elements whose computed `backdropFilter` is not `none` number 1 or fewer |
+| Spacing off the scale through units | Layout looks fine; values are 6, 10, 14 px | rem or utility steps between grid values (Tailwind `p-1.5`, `gap-2.5`; `.35rem` in generated pages) | Use only steps that resolve to 4, 8, 12, 16, 24, 32, 48, 64 | Walk every element's computed `padding`, `margin` and `gap` at 1440 and 390; list any px value outside the set |
+| Reduced motion checked by reading code | `prefers-reduced-motion` block exists but something still travels | A transition or script animation outside the media query | Check by emulation | Emulate `reducedMotion: reduce` (Playwright `browser_emulate_media`), trigger the state change, then `document.getAnimations()` holds no transform or position animation |
+| Primary CTAs counted at one width | Two at 1440; at 390 the sticky header CTA and two hero CTAs share the first screen | Responsive layout moves a CTA into the same view | Count per view at both widths | Visible `btn-primary` (or the project's primary class) elements inside `innerHeight` at 1440 and at 390 number 2 or fewer |
+| Number with no source | A count or ratio on screen that no script prints | Copy written by hand, or rounded from a run | Measured, sourced or computed in the open | Every number in the page copy appears in a committed script's output or beside a source link |
+| Two ban lists | A reviewer fails a page for a word the skill only counts as a tell, or passes one it bans | A paste-in prompt or copied checklist drifts from section 2 of the rules file (they disagreed on "quiet" and "real" until 2026-11-28) | Section 2 is the source: "quiet" and "real" are tells 8 and 16 and count toward the budget; section 5 now says the same | The verdict names each word as a tell or a ban, and the two lists in the rules file agree |
+| Legitimate arrow flagged | An arrow on an external link or a next-step button counted as tell 1 | Scanner or reviewer flags every arrow | Arrow only where it means "go somewhere"; not counted then | Each flagged arrow's `href` is checked: external or next step is fine, a plain action is a tell |
+| Dark theme adds glow | Light passes; dark cards gain coloured shadows or glowing top edges | Dark tokens tuned separately | Run the review in both themes | Computed `box-shadow` of cards in dark has no coloured blur; screenshot both themes |

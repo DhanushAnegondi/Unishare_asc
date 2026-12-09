@@ -1,0 +1,120 @@
+{
+ "title": "Encoder block, paper style",
+ "width": 420,
+ "height": 560,
+ "nodes": [
+  {
+   "id": "out",
+   "label": "Softmax",
+   "x": 100,
+   "y": 20,
+   "w": 180,
+   "h": 36,
+   "kind": "soft"
+  },
+  {
+   "id": "lin",
+   "label": "Linear",
+   "x": 100,
+   "y": 76,
+   "w": 180,
+   "h": 36,
+   "kind": "soft"
+  },
+  {
+   "id": "an2",
+   "label": "Add & Norm",
+   "x": 100,
+   "y": 170,
+   "w": 180,
+   "h": 36,
+   "kind": "accent"
+  },
+  {
+   "id": "ff",
+   "label": "Feed Forward",
+   "x": 100,
+   "y": 226,
+   "w": 180,
+   "h": 36
+  },
+  {
+   "id": "an1",
+   "label": "Add & Norm",
+   "x": 100,
+   "y": 290,
+   "w": 180,
+   "h": 36,
+   "kind": "accent"
+  },
+  {
+   "id": "att",
+   "label": "Multi-Head Attention",
+   "x": 100,
+   "y": 346,
+   "w": 180,
+   "h": 36,
+   "stack": 3
+  },
+  {
+   "id": "emb",
+   "label": "Input Embedding",
+   "x": 100,
+   "y": 440,
+   "w": 180,
+   "h": 36,
+   "kind": "soft"
+  },
+  {
+   "id": "in",
+   "label": "Inputs",
+   "x": 100,
+   "y": 496,
+   "w": 180,
+   "h": 36,
+   "kind": "soft"
+  }
+ ],
+ "arrows": [
+  {
+   "from": "in",
+   "to": "emb"
+  },
+  {
+   "from": "emb",
+   "to": "att"
+  },
+  {
+   "from": "att",
+   "to": "an1"
+  },
+  {
+   "from": "an1",
+   "to": "ff"
+  },
+  {
+   "from": "ff",
+   "to": "an2"
+  },
+  {
+   "from": "an2",
+   "to": "lin",
+   "label": "encoder output"
+  },
+  {
+   "from": "lin",
+   "to": "out"
+  }
+ ],
+ "repeats": [
+  {
+   "label": "6x",
+   "nodes": [
+    "an2",
+    "ff",
+    "an1",
+    "att"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent run trace</title>
+<style>
+:root{--bg:#fff;--surface:#f4f6f9;--ink:#1b2430;--muted:#566173;--line:#d3d9e2;--accent:#1f5fd6;--on-accent:#fff;
+  --done:#1f8a5b;--need:#b26a00;--stop:#6b7787;--over:#c23b3b;--launch:#3f8db5;--never:#e6eaf0;--shade1:rgba(0,0,0,.16);--shade2:rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--surface:#1a2029;--ink:#e6e9ee;--muted:#a1abb8;--line:#2d3642;--accent:#6aa2ff;--on-accent:#0b1220;
+  --done:#3fb27f;--need:#e0a040;--stop:#8c98a8;--over:#ef6b6b;--launch:#6db6dd;--never:#232b36;--shade1:rgba(0,0,0,.22);--shade2:rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:28px;line-height:36px;margin:0 0 4px}
+h2{font-size:20px;line-height:28px;margin:32px 0 8px}
+p{margin:0}
+.sub,.muted{color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:16px 0 8px}
+label{font-size:14px}
+select,button,input[type=range]{font:inherit}
+select,.btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 12px;min-height:40px}
+.btn{cursor:pointer}
+.btn[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;gap:4px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.scene{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+svg{display:block;width:100%;height:auto}
+.scrub{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.scrub input{flex:1 1 160px;min-width:120px;accent-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:12px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.s-done{--c:var(--done)}.s-needs_input{--c:var(--need)}.s-stopped{--c:var(--stop)}.s-over{--c:var(--over)}.s-launched{--c:var(--launch)}.s-never{--c:var(--never)}
+.s-never .sw{border:1px dashed var(--muted)}
+.panel{border:1px solid var(--line);border-radius:8px;padding:16px;min-height:160px;max-height:640px;overflow:auto}
+.panel h3{font-size:18px;line-height:24px;margin:0}
+.panel ul{list-style:none;margin:12px 0 0;padding:0}
+.row{border-top:1px solid var(--line);padding:12px 0}
+.row p{margin-top:4px;overflow-wrap:anywhere}
+.did{font-size:14px;color:var(--muted)}
+.num{font-size:14px;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;border:1px solid var(--line)}
+.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:4px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface);position:sticky;top:0;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.w{min-width:200px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
+.cell{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px;min-height:64px}
+.cell[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cell .cn{font-weight:600;overflow-wrap:anywhere}.cell .cp{color:var(--muted);font-size:12px}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
+/* scene */
+.ground{fill:none;stroke:var(--line);stroke-width:1.5}
+.plug{font-size:17px;font-weight:600;fill:var(--muted);text-anchor:middle}
+.lbl{font-size:16px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;pointer-events:none}
+.blk{cursor:pointer;outline:none}
+.blk .t{fill:var(--c)}.blk .l,.blk .r{fill:var(--c)}
+.blk .sh1{fill:var(--shade1)}.blk .sh2{fill:var(--shade2)}
+.blk polygon{stroke:var(--bg);stroke-width:1;stroke-linejoin:round}
+.blk.s-never polygon.t,.blk.s-never polygon.l,.blk.s-never polygon.r{stroke:var(--muted);stroke-width:1.5}
+.blk.s-never .sh1,.blk.s-never .sh2{fill:none;stroke:none}
+.blk.s-launched polygon{stroke:var(--ink);stroke-dasharray:4 3}
+.blk.lead .t,.blk.lead .l,.blk.lead .r{fill:var(--accent)}
+.blk:focus-visible polygon,.blk.pin polygon,.blk:focus-visible polygon.t,.blk:focus-visible polygon.l,.blk:focus-visible polygon.r,.blk.pin polygon.t,.blk.pin polygon.l,.blk.pin polygon.r{stroke:var(--accent);stroke-width:3;stroke-dasharray:none}
+.blk.lead:focus-visible polygon,.blk.lead.pin polygon{stroke:var(--ink)}
+.hit{fill:transparent}
+.thread{fill:none;stroke:var(--c);stroke-linecap:round;opacity:.55}
+.thread.new{opacity:1;stroke:var(--accent);stroke-dasharray:1;animation:draw .5s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.thread.new{animation:none}}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}}
+@media (max-width:560px){.lbl{display:none}h1{font-size:24px;line-height:32px}.plug{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Agent run trace</h1>
+<p class="sub">Which agents the lead started, why, and what each returned. Block height is tool calls, thread thickness is tokens.</p>
+<div class="bar">
+  <label>Run <select id="run"></select></label>
+  <span class="seg" role="group" aria-label="View"><button class="btn" id="vScene" aria-pressed="true">Scene</button><button class="btn" id="vTable" aria-pressed="false">Table</button></span>
+</div>
+<p id="summary" class="muted" aria-live="polite"></p>
+<div class="scrub">
+  <button class="btn" id="play">Play</button>
+  <input type="range" id="step" min="0" max="0" value="0" aria-label="Replay step">
+  <span id="stepText" class="muted" aria-live="polite"></span>
+</div>
+<div id="sceneView" class="stage" style="margin-top:12px">
+  <div>
+    <div class="scene"><svg id="svg" role="group" aria-label="Isometric scene: the lead and one block per agent. Use the table view for the same data as text."></svg></div>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<div id="tableView" hidden></div>
+<h2>Live test pass grid</h2>
+<div id="live"></div>
+<div id="cases" class="panel" hidden style="margin-top:12px"></div>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ST = { done: 'done', needs_input: 'needs input', stopped: 'stopped', over: 'over budget', launched: 'launched, no end row', never: 'never ran' };
+const SEV = ['never', 'done', 'launched', 'stopped', 'needs_input', 'over']; // worst state wins for a block
+const num = (v) => (v == null ? '-' : Number(v).toLocaleString('en-US'));
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const NARROW = matchMedia('(max-width:560px)');
+const mins =(r) => (r.duration_ms == null ? '-' : (r.duration_ms / 60000).toFixed(1));
+const when = (ts) => (ts ? String(ts).replace('T', ' ').slice(0, 16) + ' UTC' : 'no time');
+const keyOf = (r) => r.agent || 'general-purpose';
+const nameOf = (k) => k.split(':').pop();
+const rows = D.rows;
+
+const runs = []; // oldest first
+for (const r of rows) {
+  let g = runs.find((x) => x.sid === r.session_id);
+  if (!g) { g = { sid: r.session_id, rows: [] }; runs.push(g); }
+  g.rows.push(r);
+}
+const S = { run: runs.length - 1, step: 0, pin: null, view: 'scene', anim: false, timer: null };
+const current = () => (S.run < 0 ? rows : runs[S.run].rows);
+const shown = () => current().slice(0, S.step);
+
+// Layout: one slot per agent plus one gap slot per plugin, around a ring of the ground plane.
+const plugOf = new Map(D.roster.map((a) => [a.key, a.plugin]));
+for (const r of rows) if (!plugOf.has(keyOf(r))) plugOf.set(keyOf(r), keyOf(r).includes(':') ? keyOf(r).split(':')[0] : 'other');
+const plugins = [...new Set(plugOf.values())].sort((a, b) => (a === 'other') - (b === 'other'));
+const keys = [...plugOf.keys()];
+const slots = keys.length + plugins.length;
+const R = Math.max(150, Math.min(300, slots * 10.5));
+const K = 0.866;
+const iso = (x, y, z) => [(x - y) * K, (x + y) * 0.5 - z];
+const nodes = [];
+const arcs = [];
+{
+  let slot = 0;
+  for (const p of plugins) {
+    const first = slot;
+    for (const k of keys.filter((q) => plugOf.get(q) === p)) {
+      const a = (2 * Math.PI * slot) / slots - Math.PI / 2;
+      nodes.push({ k, p, x: R * Math.cos(a), y: R * Math.sin(a) });
+      slot++;
+    }
+    arcs.push({ p, a0: (2 * Math.PI * (first - 0.4)) / slots - Math.PI / 2, a1: (2 * Math.PI * (slot - 0.6)) / slots - Math.PI / 2 });
+    slot++;
+  }
+}
+const RO = R + 52;
+const BX = K * 1.42 * (RO + 150) + 120;
+const BT = 0.71 * RO + 110;
+const BB = 0.71 * RO + 90;
+
+function agg(list) {
+  const m = new Map();
+  for (const r of list) {
+    const k = keyOf(r);
+    let a = m.get(k);
+    if (!a) { a = { rows: [], calls: 0, tokens: 0, ms: 0, state: 'never' }; m.set(k, a); }
+    a.rows.push(r); a.calls += r.tool_calls || 0; a.tokens += r.tokens || 0; a.ms += r.duration_ms || 0;
+    if (SEV.indexOf(r.state) > SEV.indexOf(a.state)) a.state = r.state;
+  }
+  return m;
+}
+
+const pts = (a) => a.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+function cuboid(cx, cy, w, h) {
+  const T = [[-w, -w], [w, -w], [w, w], [-w, w]].map(([dx, dy]) => iso(cx + dx, cy + dy, h));
+  const Rf = [iso(cx + w, cy - w, 0), iso(cx + w, cy + w, 0), iso(cx + w, cy + w, h), iso(cx + w, cy - w, h)];
+  const Lf = [iso(cx - w, cy + w, 0), iso(cx + w, cy + w, 0), iso(cx + w, cy + w, h), iso(cx - w, cy + w, h)];
+  return `<polygon class="l" points="${pts(Lf)}"/><polygon class="sh1" points="${pts(Lf)}"/><polygon class="r" points="${pts(Rf)}"/><polygon class="sh2" points="${pts(Rf)}"/><polygon class="t" points="${pts(T)}"/>`;
+}
+
+function drawScene() {
+  const list = shown();
+  const m = agg(list);
+  let out = '';
+  for (const a of arcs) {
+    const seg = [];
+    for (let i = 0; i <= 12; i++) { const t = a.a0 + ((a.a1 - a.a0) * i) / 12; seg.push(iso(RO * Math.cos(t), RO * Math.sin(t), 0)); }
+    const am = (a.a0 + a.a1) / 2;
+    const RL = RO + 30 + (Math.abs(Math.cos(am) - Math.sin(am)) > 0.45 ? 120 : 0) * (NARROW.matches ? 0 : 1); // side labels of agents need room
+    const mid = iso(RL * Math.cos(am), RL * Math.sin(am), 0);
+    out += `<polyline class="ground" points="${pts(seg)}"/><text class="plug" x="${mid[0].toFixed(1)}" y="${mid[1].toFixed(1)}">${esc(a.p)}</text>`;
+  }
+  list.forEach((r, n) => {
+    const i = nodes.findIndex((q) => q.k === keyOf(r));
+    const q = nodes[i];
+    const same = list.slice(0, n).filter((x) => keyOf(x) === q.k).length;
+    const off = (same % 2 ? 1 : -1) * Math.ceil(same / 2) * 14;
+    const px = -q.y / R, py = q.x / R; // perpendicular on the ground
+    const c = iso(q.x / 2 + px * (28 + off), q.y / 2 + py * (28 + off), 0);
+    const a = iso(0, 0, 0), b = iso(q.x, q.y, 0);
+    const w = r.tokens == null ? 1.5 : 1 + 5 * Math.min(1, Math.sqrt(r.tokens / 200000));
+    const last = n === list.length - 1 && S.anim && r.tokens != null;
+    out += `<path class="thread s-${r.state}${last ? ' new' : ''}" pathLength="1" ${r.tokens == null ? 'stroke-dasharray="6 5"' : ''} stroke-width="${w.toFixed(1)}" d="M${a[0].toFixed(1)},${a[1].toFixed(1)}Q${c[0].toFixed(1)},${c[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}"/>`;
+  });
+  const blocks = nodes.map((q, i) => {
+    const a = m.get(q.k);
+    const h = !a ? 4 : a.calls ? Math.min(110, 10 + 10 * Math.sqrt(a.calls)) : 12;
+    return { i, q, a, h, st: a ? a.state : 'never' };
+  });
+  blocks.push({ i: -1, q: { k: 'lead', x: 0, y: 0 }, a: null, h: 52, st: 'lead' });
+  blocks.sort((u, v) => u.q.x + u.q.y - (v.q.x + v.q.y));
+  let tx = '';
+  for (const b of blocks) {
+    const lead = b.i < 0;
+    const base = iso(b.q.x, b.q.y, 0);
+    const side = Math.abs(base[0]) < 0.35 * R ? 0 : Math.sign(base[0]);
+    const w = lead ? 34 : 20;
+    const lx = base[0] + side * (2 * K * w + 8), ly = side ? base[1] + 4 : base[1] + w + 16 + (b.i % 2) * 14;
+    const calls = b.a ? `${b.a.calls} tool calls, ${b.a.rows.length} starts` : 'no starts in this view';
+    const label = lead ? 'lead' : `${nameOf(b.q.k)}, ${ST[b.st]}, ${calls}`;
+    out += `<g class="blk s-${lead ? 'done' : b.st}${lead ? ' lead' : ''}${S.pin === b.q.k ? ' pin' : ''}" data-k="${lead ? 'lead' : b.i}" tabindex="0" role="button" aria-label="${esc(label)}">`
+      + `<circle class="hit" cx="${base[0].toFixed(1)}" cy="${(base[1] - b.h / 2).toFixed(1)}" r="${lead ? 44 : 30}"/>`
+      + cuboid(b.q.x, b.q.y, w, b.h) + '</g>';
+    tx += `<text class="lbl" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${side > 0 ? 'start' : side < 0 ? 'end' : 'middle'}">${lead ? 'lead' : esc(nameOf(b.q.k))}</text>`; // drawn last so no block hides a name
+  }
+  out += tx;
+  const svg = $('#svg');
+  const bx = NARROW.matches ? K * 1.42 * (RO + 30) + 100 : BX; // labels are hidden on a narrow screen
+  svg.setAttribute('viewBox', `${-bx} ${-BT} ${2 * bx} ${BT + BB}`);
+  svg.innerHTML = out;
+  svg.querySelectorAll('.blk').forEach((g) => {
+    const k = g.dataset.k === 'lead' ? 'lead' : nodes[+g.dataset.k].k;
+    g.dataset.key = k;
+    g.addEventListener('mouseenter', () => peek(k));
+    g.addEventListener('focus', () => peek(k));
+    g.addEventListener('mouseleave', () => peek(S.pin));
+    g.addEventListener('blur', () => peek(S.pin));
+    g.addEventListener('click', () => pin(k));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin(k); } });
+  });
+}
+
+function rowHtml(r) {
+  return `<li class="row s-${r.state}"><div class="muted num">${esc(when(r.ts))} <span class="chip">${esc(ST[r.state])}</span></div>`
+    + `<p>${esc(r.why || 'No reason recorded')}</p><p class="num">${num(r.tool_calls)} calls, ${num(r.tokens)} tokens, ${mins(r)} min</p>`
+    + `<p class="did">${esc(r.did || 'No answer recorded')}</p></li>`;
+}
+
+function peek(k) {
+  const p = $('#panel');
+  const list = shown();
+  if (!k) { p.innerHTML = `<p class="muted">${rows.length ? 'Hover or focus a block to see why the agent was started and what it returned. Click or press Enter to pin it here.' : 'No agent rows yet. The core agents hook writes .agent-brain/agent-trace.jsonl when a subagent runs in a project that has .agent-brain or a STATE.md.'}</p>`; return; }
+  if (k === 'lead') {
+    const m = agg(list);
+    const t = [...m.values()].reduce((s, a) => ({ c: s.c + a.calls, t: s.t + a.tokens, m: s.m + a.ms }), { c: 0, t: 0, m: 0 });
+    p.innerHTML = `<h3>Lead</h3><p class="num">${list.length} agent starts across ${m.size} agent types, ${num(t.c)} tool calls, ${num(t.t)} tokens, ${(t.m / 60000).toFixed(1)} min of agent time.</p>`;
+    return;
+  }
+  const a = agg(list).get(k);
+  p.innerHTML = `<h3>${esc(nameOf(k))}</h3><p class="muted">${esc(plugOf.get(k))}</p>`
+    + (a ? `<p class="num" style="margin-top:8px">${pl(a.rows.length, 'start')}, ${num(a.calls)} calls, ${num(a.tokens)} tokens, ${(a.ms / 60000).toFixed(1)} min</p><ul>${a.rows.map(rowHtml).join('')}</ul>` : '<p class="muted" style="margin-top:8px">Never ran in this view.</p>');
+}
+
+function pin(k) {
+  S.pin = S.pin === k ? null : k;
+  document.querySelectorAll('.blk').forEach((g) => g.classList.toggle('pin', g.dataset.key === S.pin));
+  peek(S.pin || k);
+}
+
+function drawTable() {
+  const list = shown();
+  if (!list.length) { $('#tableView').innerHTML = '<p class="empty">No agent rows in this view.</p>'; return; }
+  $('#tableView').innerHTML = `<div class="tablewrap" tabindex="0"><table><caption class="muted" style="text-align:left;padding:8px 12px">Agent rows in this view, oldest first</caption><thead><tr><th>#</th><th>Time</th><th>Agent</th><th>Why started</th><th>Calls</th><th>Tokens</th><th>Min</th><th>Status</th><th>What it returned</th></tr></thead><tbody>`
+    + list.map((r, n) => `<tr class="s-${r.state}"><td class="n">${n + 1}</td><td>${esc(when(r.ts))}</td><td>${esc(keyOf(r))}</td><td class="w">${esc(r.why || '-')}</td><td class="n">${num(r.tool_calls)}</td><td class="n">${num(r.tokens)}</td><td class="n">${mins(r)}</td><td><span class="sw"></span>${esc(ST[r.state])}</td><td class="w">${esc(r.did || '-')}</td></tr>`).join('')
+    + '</tbody></table></div>';
+}
+
+function drawSummary() {
+  const list = current();
+  const m = agg(list);
+  const t = [...m.values()].reduce((s, a) => ({ c: s.c + a.calls, t: s.t + a.tokens, m: s.m + a.ms }), { c: 0, t: 0, m: 0 });
+  $('#summary').textContent = rows.length
+    ? `${pl(list.length, 'agent start')}, ${pl(m.size, 'agent type')}, ${num(t.c)} tool calls, ${num(t.t)} tokens, ${(t.m / 60000).toFixed(1)} min. The trace file holds ${pl(rows.length, 'row')} from ${pl(runs.length, 'run')}.`
+    : 'The trace file has no agent rows.';
+  const r = list[S.step - 1];
+  $('#stepText').textContent = list.length ? `Step ${S.step} of ${list.length}${r ? `: ${keyOf(r)}, ${r.why || 'no reason recorded'}` : ''}` : 'Nothing to replay';
+}
+
+function render() {
+  const n = current().length;
+  $('#step').max = n; $('#step').value = S.step; $('#step').disabled = !n; $('#play').disabled = !n;
+  drawSummary(); drawScene(); drawTable(); peek(S.pin);
+  document.querySelectorAll('.blk').forEach((g) => g.classList.toggle('pin', g.dataset.key === S.pin));
+}
+
+function setStep(v, anim) { S.step = v; S.anim = anim && !matchMedia('(prefers-reduced-motion: reduce)').matches; render(); S.anim = false; }
+function stop() { clearInterval(S.timer); S.timer = null; $('#play').textContent = 'Play'; }
+$('#step').addEventListener('input', (e) => { stop(); setStep(+e.target.value, true); });
+$('#play').addEventListener('click', () => {
+  if (S.timer) return stop();
+  if (S.step >= current().length) setStep(0, false);
+  $('#play').textContent = 'Pause';
+  S.timer = setInterval(() => { if (S.step >= current().length) return stop(); setStep(S.step + 1, true); }, 800);
+});
+$('#run').addEventListener('change', (e) => { stop(); S.run = +e.target.value; S.step = current().length; render(); });
+$('#run').innerHTML = runs.map((g, i) => `<option value="${i}">${esc(when(g.rows[0].ts))}, ${pl(g.rows.length, 'start')}</option>`).join('') + (runs.length > 1 ? '<option value="-1">All runs</option>' : '');
+$('#run').value = String(S.run);
+$('#run').disabled = !runs.length;
+function view(v) {
+  S.view = v;
+  $('#sceneView').hidden = v !== 'scene'; $('#tableView').hidden = v !== 'table';
+  $('#vScene').setAttribute('aria-pressed', v === 'scene'); $('#vTable').setAttribute('aria-pressed', v === 'table');
+}
+$('#vScene').addEventListener('click', () => view('scene'));
+$('#vTable').addEventListener('click', () => view('table'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.pin) pin(S.pin); });
+$('#legend').innerHTML = Object.keys(ST).map((s) => `<li class="s-${s}"><span class="sw"></span>${esc(ST[s])}</li>`).join('');
+
+// Live pass grid
+const LS = { worked: ['done', 'worked'], skipped: ['needs_input', 'skipped'], failed: ['over', 'failed'], error: ['over', 'error'] };
+function drawLive() {
+  const el = $('#live');
+  if (!D.live) { el.innerHTML = '<p class="empty">No live results file. Pass one with --live results.json, or place it at scratch/solid/live/results.json in the project.</p>'; return; }
+  const byAgent = new Map();
+  for (const c of D.live.cases) { const k = c.agent ? nameOf(c.agent) : (c.id || '?'); (byAgent.get(k) || byAgent.set(k, []).get(k)).push(c); }
+  const cells = D.roster.map((a) => ({ name: nameOf(a.key), plugin: a.plugin }));
+  for (const k of byAgent.keys()) if (!cells.some((c) => c.name === k)) cells.push({ name: k, plugin: 'takeoff', extra: true });
+  let counts = {};
+  const extras = [];
+  cells.forEach((c) => {
+    c.cases = byAgent.get(c.name) || [];
+    const worst = ['worked', 'skipped', 'failed', 'error'].filter((s) => c.cases.some((x) => x.status === s)).pop();
+    c.status = worst || (c.cases.length ? 'unknown' : 'none');
+    if (c.extra) extras.push(`${c.name} ${c.status}`);
+    else counts[c.status] = (counts[c.status] || 0) + 1;
+  });
+  const parts = Object.entries(counts).map(([s, n]) => `${n} ${s === 'none' ? 'with no case' : s}`).join(', ');
+  el.innerHTML = `<p class="muted">${cells.length - extras.length} agents: ${esc(parts)}${extras.length ? `; other cases: ${esc(extras.join(', '))}` : ''}. Results written ${esc(when(D.live.ts))}. Each cell shows the worst status among its cases.</p><div class="grid">`
+    + cells.map((c, i) => `<button class="cell s-${(LS[c.status] || ['never'])[0]}" data-i="${i}" aria-pressed="false"><span class="cn">${esc(c.name)}</span><span class="cp">${esc(c.plugin)}, ${pl(c.cases.length, 'case')}</span><span><span class="sw"></span>${c.status === 'none' ? 'no case' : esc(c.status)}</span></button>`).join('') + '</div>';
+  el.querySelectorAll('.cell').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-pressed') === 'true';
+    el.querySelectorAll('.cell').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    const box = $('#cases');
+    box.hidden = open;
+    if (open) return;
+    b.setAttribute('aria-pressed', 'true');
+    const c = cells[+b.dataset.i];
+    box.innerHTML = `<h3>${esc(c.name)}</h3>` + (c.cases.length ? `<ul>${c.cases.map((x) => `<li class="row s-${(LS[x.status] || ['never'])[0]}"><div><span class="chip">${esc(x.status)}</span> ${esc(x.id)} ${esc(x.kind)}</div><p class="num">${num(x.tool_calls)} calls, ${num(x.tokens)} tokens, ${x.duration_ms == null ? '-' : (x.duration_ms / 60000).toFixed(1)} min, prompt ${num(x.prompt_chars)} chars, report ${num(x.report_lines)} lines</p>${x.evidence.map((v) => `<p class="did">${esc(v)}</p>`).join('')}${x.notes ? `<p>${esc(x.notes)}</p>` : ''}</li>`).join('')}</ul>` : '<p class="muted">No case ran for this agent.</p>');
+  }));
+}
+
+NARROW.addEventListener('change', render);
+S.step = current().length;
+drawLive();
+render();
+</script>
+</body>
+</html>

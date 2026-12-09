@@ -1,0 +1,13 @@
+{
+  "erasure_deadline_days": 30,
+  "erasure_job_lag_days": 1,
+  "recovery_window_days": 14,
+  "ledger": {"db": "erasure.db", "table": "erasure_ledger", "column": "customer_id"},
+  "stores": [
+    {"name": "raw", "files": "raw/*.jsonl", "retention_days": 21, "erased_in_place": false, "needs_ledger": true},
+    {"name": "curated.orders", "db": "curated.db", "oldest": "select min(order_date) from orders", "retention_days": 730, "tables": {"customers": "customer_id", "orders": "customer_id"}},
+    {"name": "rejects", "db": "rejects.db", "oldest": "select min(received_on) from rejects", "retention_days": 14, "tables": {"rejects": "customer_id"}},
+    {"name": "snapshots", "files": "snapshots/*.db", "retention_days": 28, "erased_in_place": false, "restored_from": true, "tables": {"customers": "customer_id", "orders": "customer_id"}},
+    {"name": "logs", "files": "logs/*.log", "retention_days": 14, "erased_in_place": false}
+  ]
+}

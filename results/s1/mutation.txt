@@ -1,0 +1,5 @@
+FAIL: test_claude_md_imports_and_manifest (test_attach.AttachTest.test_claude_md_imports_and_manifest)
+FAIL: test_links_skills_agents_and_layer (test_attach.AttachTest.test_links_skills_agents_and_layer)
+FAIL: test_duplicate_skill_name_across_packs_fails (test_catalog.CatalogTest.test_duplicate_skill_name_across_packs_fails)
+Ran 16 tests in 2.224s
+FAILED (failures=3)

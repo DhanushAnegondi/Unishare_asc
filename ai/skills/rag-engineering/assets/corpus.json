@@ -1,0 +1,90 @@
+{
+ "_meta": {
+  "corpus": "handbook",
+  "version": "v1",
+  "created": "2026-11-28"
+ },
+ "docs": [
+  {
+   "doc_id": "deploy-process",
+   "title": "Deploy process",
+   "updated_at": "2026-10-02",
+   "groups": [
+    "eng"
+   ],
+   "text": "# Deploy process\n\n## Release train\nServices ship on a weekly release train every Tuesday. Cut the release branch on Monday, run the staging soak for one full day, and promote the same artifact to production. Never rebuild between staging and production.\n\n## Rollback\nIf error rate or latency breaks the service SLO after a release, redeploy the previous tag with the deploy tool and announce it in the incident channel. Database migrations must be backward compatible for one release so that a rollback never needs a schema change.\n\n## Feature flags\nFeature flags let you enable a code path for a percentage of users or for named accounts. Flags are owned by the team that created them and must be removed within 30 days of full rollout."
+  },
+  {
+   "doc_id": "oncall",
+   "title": "On-call guide",
+   "updated_at": "2026-09-15",
+   "groups": [
+    "eng"
+   ],
+   "text": "# On-call guide\n\n## Paging policy\nThe primary on-call engineer is paged for any alert that threatens a customer SLO, day or night. Acknowledge a page within 5 minutes; if the primary does not acknowledge, the secondary is paged automatically.\n\n## Handoff\nEach shift ends with a written handoff note: open incidents, noisy alerts, pending backfills and anything the next person must watch.\n\n## Escalation\nEscalate to the incident commander rota when an incident is SEV1 or SEV2, or when you have worked a problem for 30 minutes without progress."
+  },
+  {
+   "doc_id": "incident-severity",
+   "title": "Incident severity levels",
+   "updated_at": "2026-08-30",
+   "groups": [
+    "all"
+   ],
+   "text": "# Incident severity levels\n\n## SEV1\nA customer-facing outage, data loss, or wrong data delivered to external customers. Declare immediately and page the incident commander.\n\n## SEV2\nA service level objective is breached but a workaround exists, or a single large customer is affected.\n\n## SEV3\nDegraded internal tooling or a minor bug with no customer impact. Handle during business hours."
+  },
+  {
+   "doc_id": "api-errors",
+   "title": "Public API error codes",
+   "updated_at": "2026-11-01",
+   "groups": [
+    "all"
+   ],
+   "text": "# Public API error codes\n\n## E-4012 token expired\nThe access token presented by the client has expired. The client must refresh the token with its refresh credential and retry the request once.\n\n## E-5030 upstream timeout\nA dependency did not answer within the gateway deadline of 10 seconds. Clients should retry with exponential backoff and jitter, at most three times.\n\n## Rate limits\nEach API key may send 600 requests per minute. Above that the API returns HTTP 429 with a retry-after header in seconds."
+  },
+  {
+   "doc_id": "data-retention",
+   "title": "Data retention policy",
+   "updated_at": "2026-07-20",
+   "groups": [
+    "all"
+   ],
+   "text": "# Data retention policy\n\n## Customer data\nPersonal data is deleted 90 days after the account closes, unless a legal hold applies. Deletion covers the primary database, the warehouse and search indexes.\n\n## Logs\nApplication logs are kept for 30 days in hot storage and then removed. Audit logs are kept for one year.\n\n## Backups\nDatabase backups are encrypted and kept for 35 days. Restores are tested every quarter."
+  },
+  {
+   "doc_id": "expenses",
+   "title": "Expense policy",
+   "updated_at": "2026-06-11",
+   "groups": [
+    "all"
+   ],
+   "text": "# Expense policy\n\n## Travel\nBook economy class for flights under six hours. Hotels follow the city rate table in the finance portal.\n\n## Equipment\nMonitors, keyboards and headsets up to 400 USD per year can be bought without prior approval and claimed with a receipt.\n\n## Approval\nYour direct manager approves travel and any single expense above 400 USD before you spend the money."
+  },
+  {
+   "doc_id": "vpn-access",
+   "title": "VPN access",
+   "updated_at": "2026-05-03",
+   "groups": [
+    "all"
+   ],
+   "text": "# VPN access\n\n## Setup\nInstall the VPN client from the self-service portal and sign in with single sign-on. Your device must be enrolled in device management first.\n\n## Troubleshooting\nIf the VPN drops the connection every few minutes, switch the client to the TCP transport and update it to the latest release. Persistent disconnects go to the IT help desk."
+  },
+  {
+   "doc_id": "salary-bands",
+   "title": "Salary bands",
+   "updated_at": "2026-04-01",
+   "groups": [
+    "hr"
+   ],
+   "text": "# Salary bands\n\n## Bands\nSenior engineer band runs from level 5 minimum to level 5 maximum as set in the compensation sheet; offers above the midpoint need the compensation committee.\n\n## Review cycle\nCompensation reviews run twice a year, in April and October."
+  },
+  {
+   "doc_id": "refund-policy",
+   "title": "Refund policy for support agents",
+   "updated_at": "2026-10-20",
+   "groups": [
+    "support"
+   ],
+   "text": "# Refund policy for support agents\n\n## Eligibility\nOrders are eligible for a refund within 30 days of delivery when the item is damaged, late or wrong.\n\n## Limits\nAgents may refund up to 200 USD per order without manager approval. Larger refunds go to the team lead queue."
+  }
+ ]
+}
